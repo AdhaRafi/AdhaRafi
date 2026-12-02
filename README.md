@@ -1,9 +1,35 @@
-<h3 align="center">A developer from Indonesia</h3>
+## Hello World!
 
-<h3 align="left">Connect with me:</h3>
+- 👋 Hi, I’m @AdhaRafi
+- 👀 I’m interested in Web Development, Mobile Apps, UI/UX, and 3D Web.
+- 🌱 I’m currently learning Backend Architecture, Three.js, and AI Integration.
+- 📫 How to reach me: [Instagram (@rafiiwow_)](https://instagram.com/rafiiwow_)
+- 🔥 2026 Goals: Learn new things and build real-world projects that solve real problems.
+
+## About Me
+```javascript
+const aboutMe = {
+  pronouns: 'he' | 'him',
+  language: [JavaScript, TypeScript, PHP, Kotlin, Python, HTML, CSS],
+  frameworkAndLibrary: [Laravel, React, Next, Tailwind, ThreeJS, JetpackCompose, Expo],
+  design: [Figma],
+  other: [Git, Supabase, FastAPI, Vite, Docker],
+  currentlyLearning: [WebGL, AI, MobileDev, SystemDesign]
+}
+```
+
+## My Stats
 <p align="left">
-<a href="https://instagram.com/rafiiwow_" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="rafiiwow_" height="30" width="40" /></a>
+<a href="https://github.com/AdhaRafi">
+  <img height="180em" src="https://github-readme-stats-git-master-rickstaa.vercel.app/api?username=AdhaRafi&show_icons=true&theme=algolia&include_all_commits=true&count_private=true" alt="AdhaRafi's GitHub Stats"/>
+  <img height="180em" src="https://github-readme-stats-git-master-rickstaa.vercel.app/api/top-langs/?username=AdhaRafi&layout=compact&langs_count=8&theme=algolia" alt="AdhaRafi's Top Languages"/>
+</a>
 </p>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.android.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original-wordmark.svg" alt="android" width="40" height="40"/> </a> <a href="https://www.arduino.cc/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="arduino" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cs/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="csharp" width="40" height="40"/> </a> <a href="https://dotnet.microsoft.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original-wordmark.svg" alt="dotnet" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://kotlinlang.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/kotlinlang/kotlinlang-icon.svg" alt="kotlin" width="40" height="40"/> </a> <a href="https://www.php.net" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="php" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> </p>
+### Few Things I've Built ###
+- [MobilKu 🚗](https://github.com/AdhaRafi/mobilku), car rental platform with admin dashboard, Sanctum REST API, and Expo mobile app.
+- [Arkiva Edu 📖](https://github.com/AdhaRafi/arkiva-edu), interactive English AI learning e-magazine powered by Laravel, Livewire, and WebGL.
+- [KICKFLIP 🛹](https://github.com/AdhaRafi/kickflip-skateboard), street skateboard storefront with an interactive 3D skateboard builder and admin dashboard.
+- [Dunia Ikan 🐟](https://dunia-ikan-production.up.railway.app/), ornamental fish and aquascape marketplace built with Laravel, React, and Inertia.js.
+- [WengPixel 🖼️](https://github.com/AdhaRafi/WengPixel), Android background removal and AI image upscaler app built with Jetpack Compose and FastAPI.
+- [Dino Dash 3D 🦖](https://github.com/AdhaRafi/dino-dash-3d), web-based 3D endless runner game built with Three.js and TypeScript.
