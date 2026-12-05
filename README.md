@@ -13,7 +13,7 @@ const aboutMe = {
   language: [JavaScript, TypeScript, PHP, Kotlin, Python, HTML, CSS],
   frameworkAndLibrary: [Laravel, React, Next, Tailwind, ThreeJS, JetpackCompose, Expo],
   design: [Figma],
-  other: [Git, Supabase, FastAPI, Vite, Docker],
+  other: [Git, Supabase, Vite, Docker],
   currentlyLearning: [WebGL, AI, MobileDev, SystemDesign]
 }
 ```
