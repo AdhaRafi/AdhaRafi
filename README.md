@@ -20,13 +20,15 @@ const aboutMe = {
 
 ## My Stats
 <p align="left">
-<a href="https://github.com/AdhaRafi">
-  <img height="180em" src="https://github-readme-stats-git-master-rickstaa.vercel.app/api?username=AdhaRafi&show_icons=true&theme=algolia&include_all_commits=true&count_private=true" alt="AdhaRafi's GitHub Stats"/>
-  <img height="180em" src="https://github-readme-stats-git-master-rickstaa.vercel.app/api/top-langs/?username=AdhaRafi&layout=compact&langs_count=8&theme=algolia" alt="AdhaRafi's Top Languages"/>
-</a>
+  <img src="./profile-summary-card-output/algolia/0-profile-details.svg" alt="AdhaRafi's Profile Details" width="100%" />
+</p>
+<p align="left">
+  <img src="./profile-summary-card-output/algolia/3-stats.svg" alt="AdhaRafi's GitHub Stats" width="49%" />
+  <img src="./profile-summary-card-output/algolia/1-repos-per-language.svg" alt="AdhaRafi's Top Languages" width="49%" />
 </p>
 
 ### Few Things I've Built ###
+- [Antigravity MCP Starter Pack 🚀](https://github.com/AdhaRafi/antigravity-mcp-starter-pack), curated catalog of 39 MCP servers, 7 bundles, and a motion graphics skill with a zero-dependency CLI installer.
 - [MobilKu 🚗](https://github.com/AdhaRafi/mobilku), car rental platform with admin dashboard, Sanctum REST API, and Expo mobile app.
 - [Arkiva Edu 📖](https://github.com/AdhaRafi/arkiva-edu), interactive English AI learning e-magazine powered by Laravel, Livewire, and WebGL.
 - [KICKFLIP 🛹](https://github.com/AdhaRafi/kickflip-skateboard), street skateboard storefront with an interactive 3D skateboard builder and admin dashboard.
