@@ -1,37 +1,82 @@
-## Hello World!
+# About
 
-- 👋 Hi, I’m @AdhaRafi
-- 👀 I’m interested in Web Development, Mobile Apps, UI/UX, and 3D Web.
-- 🌱 I’m currently learning Backend Architecture, Three.js, and AI Integration.
-- 📫 How to reach me: [Instagram (@rafiiwow_)](https://instagram.com/rafiiwow_)
-- 🔥 2026 Goals: Learn new things and build real-world projects that solve real problems.
+I'm [Adha Rafi N.](https://github.com/AdhaRafi), a developer building web applications, Android mobile apps, interactive 3D web experiences, and AI agent tooling.
 
-## About Me
+Most of my work combines full-stack engineering with UI/UX craft across JavaScript, TypeScript, PHP (Laravel), Kotlin (Jetpack Compose), Python, React, Next.js, Tailwind CSS, Three.js, and Expo. Right now I am focused on backend architecture, WebGL/3D on the web, and Model Context Protocol (MCP) developer workflows.
+
+<details>
+  <summary><b>View Tech Stack & Setup</b></summary>
+
 ```javascript
 const aboutMe = {
   pronouns: 'he' | 'him',
-  language: [JavaScript, TypeScript, PHP, Kotlin, Python, HTML, CSS],
-  frameworkAndLibrary: [Laravel, React, Next, Tailwind, ThreeJS, JetpackCompose, Expo],
-  design: [Figma],
-  other: [Git, Supabase, Vite, Docker],
-  currentlyLearning: [WebGL, AI, MobileDev, SystemDesign]
+  languages: ['JavaScript', 'TypeScript', 'PHP', 'Kotlin', 'Python', 'HTML', 'CSS'],
+  frameworks: ['Laravel', 'React', 'Next.js', 'Tailwind CSS', 'Three.js', 'Jetpack Compose', 'Expo'],
+  design: ['Figma'],
+  tools: ['Git', 'Supabase', 'Vite', 'Docker', 'MCP'],
+  currentlyLearning: ['WebGL', 'AI Agents', 'MobileDev', 'SystemDesign']
 }
 ```
 
-## My Stats
-<p align="left">
-  <img src="./profile-summary-card-output/algolia/0-profile-details.svg" alt="AdhaRafi's Profile Details" width="100%" />
-</p>
-<p align="left">
-  <img src="./profile-summary-card-output/algolia/3-stats.svg" alt="AdhaRafi's GitHub Stats" width="49%" />
-  <img src="./profile-summary-card-output/algolia/1-repos-per-language.svg" alt="AdhaRafi's Top Languages" width="49%" />
-</p>
+</details>
 
-### Few Things I've Built ###
-- [Antigravity MCP Starter Pack 🚀](https://github.com/AdhaRafi/antigravity-mcp-starter-pack), curated catalog of 39 MCP servers, 7 bundles, and a motion graphics skill with a zero-dependency CLI installer.
-- [MobilKu 🚗](https://github.com/AdhaRafi/mobilku), car rental platform with admin dashboard, Sanctum REST API, and Expo mobile app.
-- [Arkiva Edu 📖](https://github.com/AdhaRafi/arkiva-edu), interactive English AI learning e-magazine powered by Laravel, Livewire, and WebGL.
-- [KICKFLIP 🛹](https://github.com/AdhaRafi/kickflip-skateboard), street skateboard storefront with an interactive 3D skateboard builder and admin dashboard.
-- [Dunia Ikan 🐟](https://dunia-ikan-production.up.railway.app/), ornamental fish and aquascape marketplace built with Laravel, React, and Inertia.js.
-- [WengPixel 🖼️](https://github.com/AdhaRafi/WengPixel), Android background removal and AI image upscaler app built with Jetpack Compose and FastAPI.
-- [Dino Dash 3D 🦖](https://github.com/AdhaRafi/dino-dash-3d), web-based 3D endless runner game built with Three.js and TypeScript.
+## #Metrics
+
+| GitHub overview | Languages |
+| --- | --- |
+| ![GitHub overview](./profile-summary-card-output/algolia/3-stats.svg) | ![Programming languages](./profile-summary-card-output/algolia/1-repos-per-language.svg) |
+
+<details>
+  <summary><b>View contribution graph & coding activity</b></summary>
+
+  <p align="center">
+    <img alt="AdhaRafi Profile Details" src="./profile-summary-card-output/algolia/0-profile-details.svg" width="100%" />
+  </p>
+
+| Commit languages | Productive time (WIB) |
+| --- | --- |
+| ![Most commit language](./profile-summary-card-output/algolia/2-most-commit-language.svg) | ![Productive time](./profile-summary-card-output/algolia/4-productive-time.svg) |
+
+</details>
+
+<div align="right">
+  Auto-updated daily by <a href="./.github/workflows/profile-summary-cards.yml">GitHub Actions</a>
+</div>
+
+## #Products
+
+Projects and developer tools I have built across AI workflows, full-stack web, mobile, and 3D:
+
+| Project | Description |
+| --- | --- |
+| [Antigravity MCP Starter Pack](https://github.com/AdhaRafi/antigravity-mcp-starter-pack) | Curated catalog of 39 MCP servers, 7 targeted bundles, and a `/motion-graphics` agent skill for Google Antigravity, Claude Code, and Cursor, complete with a zero-dependency Node.js CLI installer. |
+| [MobilKu](https://github.com/AdhaRafi/mobilku) | Car rental platform with an admin dashboard, Laravel Sanctum REST API, Tailwind CSS storefront, and Expo mobile app. |
+| [Arkiva Edu](https://github.com/AdhaRafi/arkiva-edu) | Interactive English AI learning e-magazine built with Laravel, Livewire, Alpine.js, Tailwind CSS, and WebGL. |
+| [KICKFLIP](https://github.com/AdhaRafi/kickflip-skateboard) | Street skateboard storefront featuring an interactive 3D skateboard builder and admin dashboard. |
+| [Dunia Ikan](https://dunia-ikan-production.up.railway.app/) | Ornamental fish and aquascape marketplace built with Laravel, React, and Inertia.js. |
+| [WengPixel](https://github.com/AdhaRafi/WengPixel) | Android background removal and AI image upscaler app built with Jetpack Compose and FastAPI. |
+| [Dino Dash 3D](https://github.com/AdhaRafi/dino-dash-3d) | Browser-based 3D endless runner game built with Three.js, TypeScript, and Vite. |
+| [Snoopy 3D Booklet](https://github.com/AdhaRafi/snoopy) | Interactive 3D handmade Snoopy pop-up booklet web application. |
+
+<details>
+  <summary><b>View Python 3D ASCII art experiments</b></summary>
+
+- [crimson-eye-ascii](https://github.com/AdhaRafi/crimson-eye-ascii): Interactive dark-art ASCII Crimson Eye in Python.
+- [higanbana-ascii](https://github.com/AdhaRafi/higanbana-ascii): 3D animated ASCII Red Spider Lily (Higanbana) in Python.
+- [bangjali-ascii](https://github.com/AdhaRafi/bangjali-ascii): 3D animated ASCII Joget Bang Jali in Python.
+
+</details>
+
+These projects reflect how I like to build: practical tools, clean interfaces, and interactive ideas that solve real problems.
+
+## #Stats
+
+<div align="center">
+
+[![GitHub Stars](https://img.shields.io/github/stars/AdhaRafi?affiliations=OWNER&style=for-the-badge&logo=github&color=00aeff&labelColor=050f2c)](https://github.com/AdhaRafi?tab=repositories)
+[![GitHub Followers](https://img.shields.io/github/followers/AdhaRafi?style=for-the-badge&logo=github&color=2dde98&labelColor=050f2c)](https://github.com/AdhaRafi?tab=followers)
+[![Instagram](https://img.shields.io/badge/Instagram-@rafiiwow__-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/rafiiwow_)
+
+![Profile views](https://komarev.com/ghpvc/?username=AdhaRafi&style=for-the-badge&color=00aeff)
+
+</div>
