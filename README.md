@@ -13,8 +13,8 @@ const aboutMe = {
   languages: ['JavaScript', 'TypeScript', 'PHP', 'Go', 'Kotlin', 'Python', 'HTML', 'CSS'],
   frameworks: ['Laravel', 'React', 'Next.js', 'Tailwind CSS', 'Three.js', 'Jetpack Compose', 'Expo'],
   design: ['Figma'],
-  tools: ['Git', 'Supabase', 'Vite', 'Docker', 'MCP'],
-  currentlyLearning: ['WebGL', 'AI Agents', 'Laravel for Go', 'MobileDev', 'SystemDesign']
+  tools: ['Git', 'Supabase', 'Firebase', 'Vite', 'Docker', 'MCP'],
+  currentlyLearning: ['WebGL', 'AI Agents', 'Laravel for Go', 'Rust', 'MobileDev', 'SystemDesign']
 }
 ```
 
@@ -23,7 +23,7 @@ const aboutMe = {
 ## #Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,php,go,kotlin,py,html,css,react,nextjs,laravel,tailwind,threejs,nodejs,figma,git,supabase,vite,docker&perline=10&theme=dark" alt="AdhaRafi Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=js,ts,php,go,kotlin,py,html,css,react,nextjs,laravel,tailwind,threejs,nodejs,figma,git,supabase,firebase,vite,docker&perline=10&theme=dark" alt="AdhaRafi Tech Stack" />
 </p>
 
 ## #Metrics
@@ -56,6 +56,8 @@ Projects and developer tools I have built across AI workflows, full-stack web, m
 | Project | Description |
 | --- | --- |
 | [Antigravity MCP Starter Pack](https://github.com/AdhaRafi/antigravity-mcp-starter-pack) | Curated catalog of 39 MCP servers, 7 targeted bundles, and 2 bundled agent skills (`/motion-graphics` & `/image-first-ui`) for Google Antigravity, Claude Code, and Cursor, complete with a zero-dependency Node.js CLI installer. |
+| [Personal Portfolio](https://github.com/AdhaRafi/Portofolio) ([Live](https://portofolio-adharafi.vercel.app)) | Personal developer & UI/UX portfolio built with Next.js, TypeScript, Tailwind CSS, Three.js, and Firebase. |
+| [Villa Mawar: Sandi Terakhir](https://github.com/AdhaRafi/villa_mawar) ([Play](https://villamawar.vercel.app)) | 2D pixel-art detective mystery browser game powered by HTML5 Canvas and math puzzles (functions & inverses). |
 | [Laravel for Go](https://github.com/AdhaRafi/laravel-go) | Full-stack web application built with Laravel for Go, Inertia.js, React, and Tailwind CSS. |
 | [MobilKu](https://github.com/AdhaRafi/mobilku) | Car rental platform with an admin dashboard, Laravel Sanctum REST API, Tailwind CSS storefront, and Expo mobile app. |
 | [Arkiva Edu](https://github.com/AdhaRafi/arkiva-edu) | Interactive English AI learning e-magazine built with Laravel, Livewire, Alpine.js, Tailwind CSS, and WebGL. |
