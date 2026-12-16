@@ -29,12 +29,6 @@ const aboutMe = {
 ## #Metrics
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/snake-light.svg">
-  <img alt="AdhaRafi — GitHub contribution snake" src="./assets/generated/snake-dark.svg" width="100%">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
   <img alt="AdhaRafi — GitHub activity & code mass" src="./assets/generated/activity-dark.svg" width="100%">
