@@ -28,25 +28,14 @@ const aboutMe = {
 
 ## #Metrics
 
-| GitHub overview | Languages |
-| --- | --- |
-| ![GitHub overview](./profile-summary-card-output/algolia/3-stats.svg) | ![Programming languages](./profile-summary-card-output/algolia/1-repos-per-language.svg) |
-
-<details>
-  <summary><b>View contribution graph & coding activity</b></summary>
-
-  <p align="center">
-    <img alt="AdhaRafi Profile Details" src="./profile-summary-card-output/algolia/0-profile-details.svg" width="100%" />
-  </p>
-
-| Commit languages | Productive time (WIB) |
-| --- | --- |
-| ![Most commit language](./profile-summary-card-output/algolia/2-most-commit-language.svg) | ![Productive time](./profile-summary-card-output/algolia/4-productive-time.svg) |
-
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
+  <img alt="AdhaRafi — GitHub activity & code mass" src="./assets/generated/activity-dark.svg" width="100%">
+</picture>
 
 <div align="right">
-  Auto-updated daily by <a href="./.github/workflows/profile-summary-cards.yml">GitHub Actions</a>
+  Auto-updated every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>
 </div>
 
 ## #Products

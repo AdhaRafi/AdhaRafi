@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-16T14:20:46.121Z",
+  "range": null,
+  "user": {
+    "login": "AdhaRafi",
+    "name": "Adha Rafi N.",
+    "url": "https://github.com/AdhaRafi",
+    "repositories": 31,
+    "followers": 8
+  },
+  "totals": {
+    "contributions": null,
+    "commits": 0,
+    "pullRequests": 0,
+    "issues": 0,
+    "reviews": 0
+  },
+  "calendar": [],
+  "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 3209814,
+      "percent": 29.51117016547532
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 3203528,
+      "percent": 29.453376406815103
+    },
+    {
+      "name": "PHP",
+      "bytes": 1668586,
+      "percent": 15.341052591125154
+    },
+    {
+      "name": "Kotlin",
+      "bytes": 597497,
+      "percent": 5.493413525008305
+    },
+    {
+      "name": "HTML",
+      "bytes": 572425,
+      "percent": 5.262900461513411
+    }
+  ]
+}
