@@ -1,6 +1,6 @@
 # About
 
-I'm [Adha Rafi N.](https://github.com/AdhaRafi), a developer building web applications, Android mobile apps, interactive 3D web experiences, and AI agent tooling.
+I'm [Adha Rafi N.](https://github.com/AdhaRafi), a developer building web applications, lightweight desktop apps, Android mobile apps, interactive 3D web experiences, and AI agent tooling.
 
 Most of my work combines full-stack engineering with UI/UX craft across JavaScript, TypeScript, PHP (Laravel), Kotlin (Jetpack Compose), Python, React, Next.js, Tailwind CSS, Three.js, and Expo. Right now I am focused on backend architecture, WebGL/3D on the web, and Model Context Protocol (MCP) developer workflows.
 
@@ -10,7 +10,7 @@ Most of my work combines full-stack engineering with UI/UX craft across JavaScri
 ```javascript
 const aboutMe = {
   pronouns: 'he' | 'him',
-  languages: ['JavaScript', 'TypeScript', 'PHP', 'Go', 'Kotlin', 'Python', 'HTML', 'CSS'],
+  languages: ['JavaScript', 'TypeScript', 'PHP', 'Go', 'Rust', 'Kotlin', 'Python', 'HTML', 'CSS'],
   frameworks: ['Laravel', 'React', 'Next.js', 'Tailwind CSS', 'Three.js', 'Jetpack Compose', 'Expo'],
   design: ['Figma'],
   tools: ['Git', 'Supabase', 'Firebase', 'Vite', 'Docker', 'MCP'],
@@ -23,7 +23,7 @@ const aboutMe = {
 ## #Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,php,go,kotlin,py,html,css,react,nextjs,laravel,tailwind,threejs,nodejs,figma,git,supabase,firebase,vite,docker&perline=10&theme=dark" alt="AdhaRafi Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=js,ts,php,go,rust,kotlin,py,html,css,react,nextjs,laravel,tailwind,threejs,nodejs,figma,git,supabase,firebase,vite,docker&perline=7&theme=dark" alt="AdhaRafi Tech Stack" />
 </p>
 
 ## #Metrics
@@ -45,6 +45,7 @@ Projects and developer tools I have built across AI workflows, full-stack web, m
 | Project | Description |
 | --- | --- |
 | [Antigravity MCP Starter Pack](https://github.com/AdhaRafi/antigravity-mcp-starter-pack) | Curated catalog of 39 MCP servers, 7 targeted bundles, and 2 bundled agent skills (`/motion-graphics` & `/image-first-ui`) for Google Antigravity, Claude Code, and Cursor, complete with a zero-dependency Node.js CLI installer. |
+| [brave-rust](https://github.com/AdhaRafi/brave-rust) | Lightweight, bloat-free Brave-inspired desktop browser for Windows built in Rust with WebView2, `adblock-rust` Shields, and Hybrid Memory Saver (~4.1 MB binary). |
 | [Personal Portfolio](https://github.com/AdhaRafi/Portofolio) ([Live](https://portofolio-adharafi.vercel.app)) | Personal developer & UI/UX portfolio built with Next.js, TypeScript, Tailwind CSS, Three.js, and Firebase. |
 | [Villa Mawar: Sandi Terakhir](https://github.com/AdhaRafi/villa_mawar) ([Play](https://villamawar.vercel.app)) | 2D pixel-art detective mystery browser game powered by HTML5 Canvas and math puzzles (functions & inverses). |
 | [Laravel for Go](https://github.com/AdhaRafi/laravel-go) | Full-stack web application built with Laravel for Go, Inertia.js, React, and Tailwind CSS. |
