@@ -16,109 +16,108 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({
 
 const fmt = n => new Intl.NumberFormat('en-US').format(n);
 
-function theme(mode) {
+// Distinct AdhaRafi color-blocked palette
+const CHARCOAL = '#121214';
+const CREAM = '#F4F1EA';
+const MUTED_DARK = '#A19E97';
+const COBALT = '#0057FF';
+const COBALT_GLOW = '#3D82FF';
+const ROYAL = '#0047D6';
+const MINT = '#2EF2A8';
+const CORAL = '#FF5A36';
+const GOLD = '#FFC83D';
+const SKY = '#00C2FF';
+
+function surfaceTheme(mode) {
   return mode === 'light' ? {
     card: '#FFFFFF',
-    surface: '#F4F6FA',
-    surfaceAlt: '#EBF0F7',
-    border: '#D5DFEC',
-    hair: '#E5ECF4',
-    ink: '#0F172A',
-    muted: '#475569',
-    subtle: '#64748B',
-    cyan: '#0284C7',
-    cyanSoft: '#E0F2FE',
-    cyanStroke: '#7DD3FC',
-    emerald: '#059669',
-    emeraldSoft: '#D1FAE5',
-    emeraldStroke: '#6EE7B7',
-    amber: '#D97706',
-    amberSoft: '#FEF3C7',
-    amberStroke: '#FCD34D',
-    sky: '#0369A1',
-    skySoft: '#E0F2FE',
-    skyStroke: '#93C5FD',
-    snake: '#059669',
-    empty: '#E7EDF5',
-    levels: ['#BAE6FD', '#67E8F9', '#14B8A6', '#059669']
+    surface: '#F4F1EA',
+    border: '#E5E1D8',
+    hair: '#ECE8DF',
+    ink: '#121214',
+    muted: '#57534E',
+    subtle: '#78716C',
+    empty: '#ECE9E2',
+    levels: ['#A7F3D0', '#34D399', '#10B981', '#0057FF'],
+    snake: COBALT,
+    ring: COBALT,
+    badgeDark: CHARCOAL,
+    badgeInk: CREAM
   } : {
-    card: '#0D1117',
-    surface: '#141B26',
-    surfaceAlt: '#192231',
-    border: '#243044',
-    hair: '#1C2636',
-    ink: '#F1F5F9',
-    muted: '#8B9BB4',
-    subtle: '#5B6B82',
-    cyan: '#22D3EE',
-    cyanSoft: '#0E2936',
-    cyanStroke: '#164E63',
-    emerald: '#34D399',
-    emeraldSoft: '#0E2B25',
-    emeraldStroke: '#115E49',
-    amber: '#F59E0B',
-    amberSoft: '#2B2110',
-    amberStroke: '#784A12',
-    sky: '#38BDF8',
-    skySoft: '#0F2538',
-    skyStroke: '#1D4E75',
-    snake: '#34D399',
-    empty: '#161D29',
-    levels: ['#133A3E', '#0E6B74', '#16A394', '#34D399']
+    card: '#161618',
+    surface: '#1F1F23',
+    border: '#2A2A2E',
+    hair: '#26262B',
+    ink: '#F4F1EA',
+    muted: '#A19E97',
+    subtle: '#77746E',
+    empty: '#202025',
+    levels: ['#103D31', '#146B53', '#1EA87A', '#2EF2A8'],
+    snake: MINT,
+    ring: MINT,
+    badgeDark: CREAM,
+    badgeInk: CHARCOAL
   };
 }
 
-function accentTokens(c, key) {
-  if (key === 'emerald') return { fg: c.emerald, bg: c.emeraldSoft, st: c.emeraldStroke };
-  if (key === 'amber') return { fg: c.amber, bg: c.amberSoft, st: c.amberStroke };
-  if (key === 'sky') return { fg: c.sky, bg: c.skySoft, st: c.skyStroke };
-  return { fg: c.cyan, bg: c.cyanSoft, st: c.cyanStroke };
+const ANIM_CSS =
+  `.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}` +
+  `.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}` +
+  `@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}` +
+  `@keyframes fade{from{opacity:0}to{opacity:1}}` +
+  `@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}` +
+  `@keyframes spin{from{opacity:0;transform:scale(.88) rotate(-14deg)}to{opacity:1;transform:none}}` +
+  `@keyframes drift{from{opacity:0;transform:translate(16px,16px)}to{opacity:1;transform:none}}` +
+  `@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}` +
+  `@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}` +
+  `.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}` +
+  `.fade{animation:fade .8s ease-out both}` +
+  `.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.35,.5,1) both}` +
+  `.spin{transform-box:fill-box;transform-origin:center;animation:spin .9s cubic-bezier(.2,.8,.2,1) both}` +
+  `.drift{animation:drift .9s cubic-bezier(.2,.8,.2,1) both}` +
+  `.float{animation:float 5.2s ease-in-out infinite}` +
+  `.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .75s cubic-bezier(.2,.8,.2,1) both}`;
+
+function squircle(w, h, r, x = 0, y = 0) {
+  const cr = Math.min(r, w / 2, h / 2);
+  const k = +(cr * 0.09).toFixed(2);
+  const x2 = x + w;
+  const y2 = y + h;
+  return `M${x + cr} ${y}H${x2 - cr}C${x2 - k} ${y} ${x2} ${y + k} ${x2} ${y + cr}V${y2 - cr}C${x2} ${y2 - k} ${x2 - k} ${y2} ${x2 - cr} ${y2}H${x + cr}C${x + k} ${y2} ${x} ${y2 - k} ${x} ${y2 - cr}V${y + cr}C${x} ${y + k} ${x + k} ${y} ${x + cr} ${y}Z`;
 }
 
-function crosshairs(W, H, color) {
-  const pts = [
-    [16, 16],
-    [W - 16, 16],
-    [16, H - 16],
-    [W - 16, H - 16]
-  ];
-  return pts.map(([x, y]) =>
-    `<g opacity="0.45" stroke="${color}" stroke-width="1">` +
-    `<line x1="${x - 3}" y1="${y}" x2="${x + 3}" y2="${y}"/>` +
-    `<line x1="${x}" y1="${y - 3}" x2="${x}" y2="${y + 3}"/>` +
-    `</g>`
-  ).join('');
+function sparkle(cx, cy, r, fill) {
+  const c = +(r * 0.22).toFixed(2);
+  return `M${cx} ${cy - r}C${cx + c} ${cy - c} ${cx + c} ${cy - c} ${cx + r} ${cy}C${cx + c} ${cy + c} ${cx + c} ${cy + c} ${cx} ${cy + r}C${cx - c} ${cy + c} ${cx - c} ${cy + c} ${cx - r} ${cy}C${cx - c} ${cy - c} ${cx - c} ${cy - c} ${cx} ${cy - r}Z`;
 }
 
-function cardShell(W, H, title, c, extraCss, body, defsExtra = '', rx = 16) {
-  const innerW = W - 12;
-  const innerH = H - 12;
-  const baseCss =
-    `.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}` +
-    `.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}`;
+function cardFrame(W, H, title, fill, stroke, r, extraCss, clippedBg, foreground) {
+  const iw = W - 16;
+  const ih = H - 16;
+  const d = squircle(iw, ih, r);
+  const strokeAttr = stroke ? ` stroke="${stroke}" stroke-width="1"` : '';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">\n` +
-    `  <title>${esc(title)}</title>\n` +
-    `  <style>${baseCss}${extraCss}</style>\n` +
-    `  <defs>\n` +
-    `    <clipPath id="clip"><rect x="6" y="6" width="${innerW}" height="${innerH}" rx="${rx}"/></clipPath>\n` +
-    (defsExtra ? `    ${defsExtra}\n` : '') +
-    `  </defs>\n` +
-    `  <rect x="6" y="6" width="${innerW}" height="${innerH}" rx="${rx}" fill="${c.card}" stroke="${c.border}" stroke-width="1"/>\n` +
-    `  <g clip-path="url(#clip)">\n${body}\n  </g>\n` +
-    `  ${crosshairs(W, H, c.subtle)}\n` +
+    `<title>${esc(title)}</title>\n` +
+    `<style>${ANIM_CSS}${extraCss || ''}</style>\n` +
+    `<defs><clipPath id="card"><path d="${d}"/></clipPath></defs>\n` +
+    `<g transform="translate(8 8)">\n` +
+    `<path d="${d}" fill="${fill}"${strokeAttr}/>\n` +
+    `<g clip-path="url(#card)">${clippedBg || ''}</g>\n` +
+    `${foreground}\n` +
+    `</g>\n` +
     `</svg>\n`
   );
 }
 
-function pill(x, y, text, opts) {
-  const { bg, stroke, fg, h = 22, rx = 6, fontSize = 10.5, padX = 10, charW = 6.2, cls = 'm', weight = '600' } = opts;
-  const w = Math.max(28, Math.round(text.length * charW + padX * 2));
-  const ty = Math.round((y + h / 2 + fontSize * 0.34) * 10) / 10;
+function pillEl(x, y, text, { bg, stroke = '', fg, h = 24, rx = 12, fontSize = 11, padX = 12, charW = 6.3, cls = 'm', weight = '600', fixedW = 0 }) {
+  const w = fixedW || Math.max(36, Math.round(text.length * charW + padX * 2));
+  const ty = +(y + h / 2 + fontSize * 0.34).toFixed(1);
+  const st = stroke ? ` stroke="${stroke}" stroke-width="1"` : '';
   return {
     w,
     svg:
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${bg}" stroke="${stroke}" stroke-width="1"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${bg}"${st}/>` +
       `<text x="${x + w / 2}" y="${ty}" text-anchor="middle" fill="${fg}" class="${cls}" font-size="${fontSize}" font-weight="${weight}">${esc(text)}</text>`
   };
 }
@@ -130,6 +129,38 @@ function levelFor(count, max) {
   if (ratio <= 0.38) return 2;
   if (ratio <= 0.65) return 3;
   return 4;
+}
+
+function computeActivityStats(calendar = []) {
+  let longestStreak = 0;
+  let cur = 0;
+  let activeDays = 0;
+  let maxDay = 0;
+  let maxDate = '';
+  const buckets = new Map();
+
+  for (const day of calendar) {
+    const cnt = day.contributionCount || 0;
+    const ym = day.date.slice(0, 7);
+    buckets.set(ym, (buckets.get(ym) || 0) + cnt);
+    if (cnt > 0) {
+      activeDays++;
+      cur++;
+      if (cur > longestStreak) longestStreak = cur;
+      if (cnt > maxDay) {
+        maxDay = cnt;
+        maxDate = day.date;
+      }
+    } else {
+      cur = 0;
+    }
+  }
+
+  const monthly = [...buckets.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .slice(-12);
+
+  return { longestStreak, activeDays, maxDay, maxDate, monthly };
 }
 
 function buildSnakePath(days, weekCount) {
@@ -232,239 +263,256 @@ function buildSegmentKeyframes(path, totalSteps, offset, stepPx) {
   return stops.map(st => `${st.pct}%{transform:translate(${st.tx}px,${st.ty}px)}`).join('');
 }
 
-function renderHero(data, mode) {
-  const c = theme(mode);
-  const W = 920;
-  const H = 268;
-  const defs =
-    `<linearGradient id="accentTop" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0%" stop-color="${c.cyan}"/>` +
-    `<stop offset="48%" stop-color="${c.emerald}"/>` +
-    `<stop offset="100%" stop-color="${c.emerald}" stop-opacity="0"/>` +
-    `</linearGradient>` +
-    `<linearGradient id="glowWash" x1="0" y1="0" x2="1" y2="1">` +
-    `<stop offset="0%" stop-color="${c.cyan}" stop-opacity="${mode === 'dark' ? '0.12' : '0.10'}"/>` +
-    `<stop offset="100%" stop-color="${c.emerald}" stop-opacity="0"/>` +
-    `</linearGradient>` +
-    `<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">` +
-    `<circle cx="1.5" cy="1.5" r="1" fill="${c.subtle}" opacity="${mode === 'dark' ? '0.28' : '0.22'}"/>` +
-    `</pattern>`;
-  const css =
-    `@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}` +
-    `@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}` +
-    `.pulse{animation:pulse 2.2s ease-in-out infinite}` +
-    `.float{animation:float 5.5s ease-in-out infinite}`;
+// Inline monochrome 24x24 icon paths
+const ICONS = {
+  globe: 'M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm7.9 9.5h-3.4a16 16 0 0 0-1.6-6.6A8.5 8.5 0 0 1 19.9 11ZM12 3.6c1 1.2 2.3 3.8 2.5 7.4h-5C9.7 7.4 11 4.8 12 3.6ZM9.1 4.4A16 16 0 0 0 7.5 11H4.1a8.5 8.5 0 0 1 5-6.6ZM4.1 13h3.4a16 16 0 0 0 1.6 6.6A8.5 8.5 0 0 1 4.1 13Zm7.9 7.4c-1-1.2-2.3-3.8-2.5-7.4h5c-.2 3.6-1.5 6.2-2.5 7.4Zm2.9-.8a16 16 0 0 0 1.6-6.6h3.4a8.5 8.5 0 0 1-5 6.6Z',
+  github: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+  instagram: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z',
+  layers: 'M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5'
+};
 
-  const domains = ['Full-Stack', 'Rust Desktop', '3D / WebGL', 'Android', 'MCP Agents'];
-  let px = 34;
-  let pillsSvg = '';
-  for (const label of domains) {
-    const p = pill(px, 176, label, {
-      bg: c.surface,
-      stroke: c.border,
-      fg: c.ink,
-      h: 24,
-      rx: 6,
-      fontSize: 10.5,
-      padX: 10,
-      charW: 6.1,
-      cls: 'm',
-      weight: '500'
-    });
-    pillsSvg += p.svg;
-    px += p.w + 8;
+// --- A. Always-Vivid Color-Blocked Cards ---
+
+function renderHero(data) {
+  const bg =
+    `<g class="fade" style="animation-delay:0.00s">` +
+    `<filter id="hbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="64"/></filter>` +
+    `<circle cx="740" cy="120" r="155" fill="${COBALT}" fill-opacity="0.6" filter="url(#hbl)"/></g>` +
+    `<g class="pop" style="animation-delay:0.10s"><g class="float" style="animation-delay:0.9s">` +
+    `<circle cx="736" cy="196" r="112" fill="${MINT}"/></g></g>` +
+    `<g class="spin" style="animation-delay:0.22s"><g transform="rotate(-14 592 294)">` +
+    `<path d="${squircle(108, 108, 28, 538, 240)}" fill="${COBALT}"/></g></g>` +
+    `<g class="drift" style="animation-delay:0.32s">` +
+    `<path d="M884 404L719 404A165 165 0 0 1 884 239Z" fill="${CORAL}"/></g>` +
+    `<g class="spin" style="animation-delay:0.42s"><path d="${sparkle(614, 112, 20, GOLD)}" fill="${GOLD}"/></g>` +
+    `<g class="spin" style="animation-delay:0.50s"><path d="${sparkle(824, 74, 11, CREAM)}" fill="${CREAM}"/></g>`;
+
+  const p1 = pillEl(46, 268, 'Full-Stack & Go', { bg: MINT, fg: CHARCOAL, h: 34, rx: 17, fontSize: 12, padX: 16, charW: 6.4, cls: 's', weight: '800' });
+  const p2 = pillEl(46 + p1.w + 10, 268, 'Rust & 3D WebGL', { bg: '#1E1E24', stroke: '#34343D', fg: CREAM, h: 34, rx: 17, fontSize: 12, padX: 16, charW: 6.4, cls: 's', weight: '700' });
+  const p3 = pillEl(46 + p1.w + 10 + p2.w + 10, 268, 'Android & MCP', { bg: '#1E1E24', stroke: '#34343D', fg: CREAM, h: 34, rx: 17, fontSize: 12, padX: 16, charW: 6.4, cls: 's', weight: '700' });
+
+  const fg =
+    `<g class="fade" style="animation-delay:0.06s">` +
+    `<circle cx="51" cy="62" r="4.5" fill="${MINT}"/>` +
+    `<text x="64" y="66" fill="${MINT}" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">ADHA RAFI N. · INDONESIA</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s">` +
+    `<text x="46" y="152" fill="${CREAM}" class="s" font-size="64" font-weight="900" letter-spacing="-2.4">Adha Rafi.</text></g>` +
+    `<g class="rise" style="animation-delay:0.20s">` +
+    `<text x="46" y="198" fill="${CREAM}" fill-opacity="0.92" class="s" font-size="23" font-weight="700" letter-spacing="-0.5">Full-Stack, Rust, 3D Web &amp; AI.</text></g>` +
+    `<g class="rise" style="animation-delay:0.26s">` +
+    `<text x="46" y="236" fill="${MUTED_DARK}" class="s" font-size="14.5">Crafting web apps, lightweight desktop tools, Android UI &amp; MCP workflows.</text></g>` +
+    `<g class="rise" style="animation-delay:0.34s">${p1.svg}${p2.svg}${p3.svg}</g>` +
+    `<g class="fade" style="animation-delay:0.44s">` +
+    `<text x="46" y="362" fill="${MUTED_DARK}" class="m" font-size="12">@AdhaRafi · portofolio-adharafi.vercel.app ↗</text></g>`;
+
+  return cardFrame(900, 420, `${data.user.name} — Full-Stack, Rust, 3D Web & AI`, CHARCOAL, '', 44, '', bg, fg);
+}
+
+function renderStats(data) {
+  const rings = [40, 58, 76, 94, 112]
+    .map(r => `<circle cx="404" cy="40" r="${r}" fill="none" stroke="${CREAM}" stroke-width="1.3" stroke-opacity="0.22"/>`)
+    .join('');
+  const bg =
+    `<g class="fade" style="animation-delay:0.00s">` +
+    `<filter id="sbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="54"/></filter>` +
+    `<circle cx="394" cy="60" r="120" fill="${COBALT_GLOW}" fill-opacity="0.9" filter="url(#sbl)"/></g>` +
+    `<g class="spin" style="animation-delay:0.15s">${rings}</g>`;
+
+  const contrib = data.totals.contributions === null ? '—' : fmt(data.totals.contributions);
+  const commits = data.totals.contributions === null ? '—' : fmt(data.totals.commits);
+  const prs = data.totals.contributions === null ? '—' : fmt(data.totals.pullRequests);
+  const rows = [
+    ['Commits (12m)', commits],
+    ['Public Repositories', fmt(data.user.repositories)],
+    ['Pull Requests / Followers', `${prs} PRs · ${fmt(data.user.followers)}`]
+  ];
+
+  const rowsSvg = rows.map(([lbl, val], i) => {
+    const ry = 238 + i * 64;
+    return (
+      `<g class="rise" style="animation-delay:${(0.28 + i * 0.08).toFixed(2)}s">` +
+      `<rect x="36" y="${ry}" width="362" height="54" rx="18" fill="#FFFFFF" fill-opacity="0.13"/>` +
+      `<text x="56" y="${ry + 31}" fill="${CREAM}" fill-opacity="0.82" class="s" font-size="13.5" font-weight="600">${esc(lbl)}</text>` +
+      `<text x="378" y="${ry + 32}" text-anchor="end" fill="${CREAM}" class="m" font-size="14.5" font-weight="800">${esc(val)}</text>` +
+      `</g>`
+    );
+  }).join('');
+
+  const fg =
+    `<g class="fade" style="animation-delay:0.06s">` +
+    `<text x="36" y="52" fill="${CREAM}" fill-opacity="0.78" class="m" font-size="11" font-weight="700" letter-spacing="1.2">GITHUB STATS · 12M ROLLING</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s">` +
+    `<text x="36" y="164" fill="${CREAM}" class="s" font-size="86" font-weight="900" letter-spacing="-3">${esc(contrib)}</text></g>` +
+    `<g class="rise" style="animation-delay:0.20s">` +
+    `<text x="36" y="200" fill="${MINT}" class="s" font-size="22" font-weight="800" letter-spacing="-0.4">contributions shipped</text></g>` +
+    rowsSvg;
+
+  return cardFrame(450, 460, `GitHub stats: ${contrib} contributions in last 12 months`, COBALT, '', 44, '', bg, fg);
+}
+
+function renderStreak(data) {
+  const st = computeActivityStats(data.calendar);
+  const squiggle = 'M252 38q8 -8 16 0q8 8 16 0q8 -8 16 0q8 8 16 0q8 -8 16 0q8 8 16 0q8 -8 16 0q8 8 16 0';
+  const bg =
+    `<g class="fade" style="animation-delay:0.00s">` +
+    `<filter id="kbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="48"/></filter>` +
+    `<circle cx="394" cy="400" r="110" fill="#FFFFFF" fill-opacity="0.52" filter="url(#kbl)"/></g>` +
+    `<g class="fade" style="animation-delay:0.25s">` +
+    `<path d="${squiggle}" fill="none" stroke="${CHARCOAL}" stroke-width="3" stroke-linecap="round" stroke-opacity="0.18"/></g>`;
+
+  const streakText = st.longestStreak > 0 ? `${st.longestStreak}d` : '—';
+  const maxMonth = Math.max(1, ...st.monthly.map(([, v]) => v));
+  const bars = [];
+  const offset = 12 - st.monthly.length;
+  for (let i = 0; i < 12; i++) {
+    const entry = i >= offset ? st.monthly[i - offset] : null;
+    const val = entry ? entry[1] : 0;
+    const bh = val > 0 ? Math.max(10, Math.round((val / maxMonth) * 76)) : 6;
+    const bx = 38 + i * 30.5;
+    const by = 398 - bh;
+    const fill = val === 0 ? '#121214' : (val === maxMonth ? COBALT : CHARCOAL);
+    const op = val === 0 ? '0.16' : '0.94';
+    bars.push(`<rect class="grow" style="animation-delay:${(0.32 + i * 0.03).toFixed(2)}s" x="${bx.toFixed(1)}" y="${by}" width="22" height="${bh}" rx="6" fill="${fill}" fill-opacity="${op}"/>`);
   }
 
-  const contribVal = data.totals.contributions === null ? '—' : fmt(data.totals.contributions);
-  const commitsVal = data.totals.contributions === null ? '—' : fmt(data.totals.commits);
-  const readout = `${fmt(data.user.repositories)} REPOS  ·  ${contribVal} CONTR  ·  ${commitsVal} COMMITS`;
-
-  // Architectural isometric wireframe cube centered at (746, 110)
-  const cx = 746;
-  const cy = 108;
-  const isoSvg =
-    `<g opacity="${mode === 'dark' ? '0.9' : '0.85'}">` +
-    `<circle cx="${cx}" cy="${cy}" r="74" fill="none" stroke="${c.border}" stroke-width="1" stroke-dasharray="3 5"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="${c.hair}" stroke-width="1"/>` +
-    `<line x1="${cx - 88}" y1="${cy}" x2="${cx - 64}" y2="${cy}" stroke="${c.subtle}" stroke-width="1" opacity="0.5"/>` +
-    `<line x1="${cx + 64}" y1="${cy}" x2="${cx + 88}" y2="${cy}" stroke="${c.subtle}" stroke-width="1" opacity="0.5"/>` +
-    `<g class="float">` +
-    // Outer hexagon frame
-    `<polygon points="${cx},${cy - 48} ${cx + 42},${cy - 24} ${cx + 42},${cy + 24} ${cx},${cy + 48} ${cx - 42},${cy + 24} ${cx - 42},${cy - 24}" fill="${c.surface}" fill-opacity="0.55" stroke="${c.cyan}" stroke-width="1.4" stroke-linejoin="round"/>` +
-    // Isometric Y edges
-    `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + 48}" stroke="${c.cyan}" stroke-width="1.2" opacity="0.85"/>` +
-    `<line x1="${cx}" y1="${cy}" x2="${cx - 42}" y2="${cy - 24}" stroke="${c.cyan}" stroke-width="1.2" opacity="0.85"/>` +
-    `<line x1="${cx}" y1="${cy}" x2="${cx + 42}" y2="${cy - 24}" stroke="${c.cyan}" stroke-width="1.2" opacity="0.85"/>` +
-    // Inner emerald prism
-    `<polygon points="${cx},${cy - 22} ${cx + 19},${cy - 11} ${cx + 19},${cy + 11} ${cx},${cy + 22} ${cx - 19},${cy + 11} ${cx - 19},${cy - 11}" fill="${c.emeraldSoft}" fill-opacity="0.6" stroke="${c.emerald}" stroke-width="1.2" stroke-linejoin="round"/>` +
-    // Vertex nodes
-    `<circle cx="${cx}" cy="${cy - 48}" r="2.6" fill="${c.emerald}"/>` +
-    `<circle cx="${cx + 42}" cy="${cy - 24}" r="2.4" fill="${c.cyan}"/>` +
-    `<circle cx="${cx - 42}" cy="${cy - 24}" r="2.4" fill="${c.cyan}"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="2.8" fill="${c.emerald}"/>` +
-    `<circle cx="${cx}" cy="${cy + 48}" r="2.4" fill="${c.cyan}"/>` +
+  const fg =
+    `<g class="fade" style="animation-delay:0.06s">` +
+    `<text x="36" y="52" fill="${CHARCOAL}" fill-opacity="0.7" class="m" font-size="11" font-weight="700" letter-spacing="1.2">ACTIVITY &amp; STREAK</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s">` +
+    `<text x="36" y="164" fill="${CHARCOAL}" class="s" font-size="86" font-weight="900" letter-spacing="-3">${esc(streakText)}</text></g>` +
+    `<g class="rise" style="animation-delay:0.20s">` +
+    `<text x="36" y="200" fill="${CHARCOAL}" class="s" font-size="19.5" font-weight="800" letter-spacing="-0.4">Longest streak · Always shipping</text></g>` +
+    `<g class="rise" style="animation-delay:0.28s">` +
+    `<rect x="36" y="226" width="175" height="44" rx="14" fill="${CHARCOAL}" fill-opacity="0.11"/>` +
+    `<text x="123.5" y="253" text-anchor="middle" fill="${CHARCOAL}" class="m" font-size="12.5" font-weight="800">${esc(`${st.activeDays} active days`)}</text>` +
+    `<rect x="223" y="226" width="175" height="44" rx="14" fill="${CHARCOAL}" fill-opacity="0.11"/>` +
+    `<text x="310.5" y="253" text-anchor="middle" fill="${CHARCOAL}" class="m" font-size="12.5" font-weight="800">${esc(`${st.maxDay} best day`)}</text>` +
     `</g>` +
-    `</g>`;
+    `<g class="fade" style="animation-delay:0.32s">` +
+    `<text x="36" y="302" fill="${CHARCOAL}" fill-opacity="0.65" class="m" font-size="10" font-weight="700" letter-spacing="1">MONTHLY CADENCE · PEAK IN COBALT</text></g>` +
+    bars.join('');
 
-  const body =
-    `    <rect x="520" y="6" width="394" height="256" fill="url(#dots)"/>\n` +
-    `    <ellipse cx="746" cy="108" rx="190" ry="130" fill="url(#glowWash)"/>\n` +
-    `    <rect x="6" y="6" width="${W - 12}" height="2.5" fill="url(#accentTop)"/>\n` +
-    `    <line x1="588" y1="26" x2="588" y2="242" stroke="${c.hair}" stroke-width="1"/>\n` +
-    `    <circle class="pulse" cx="40" cy="38" r="3.5" fill="${c.emerald}"/>\n` +
-    `    <text x="52" y="42" fill="${c.muted}" class="m" font-size="10.5" letter-spacing="1.2">ONLINE · INDONESIA · FULL-STACK &amp; SYSTEMS</text>\n` +
-    `    <text x="34" y="102" fill="${c.ink}" class="s" font-size="40" font-weight="800" letter-spacing="-0.8">Adha Rafi N.</text>\n` +
-    `    <text x="34" y="126" fill="${c.cyan}" class="m" font-size="12.5" font-weight="600">@AdhaRafi · Developer &amp; UI/UX Crafter</text>\n` +
-    `    <text x="34" y="154" fill="${c.muted}" class="s" font-size="13.5">Web platforms, Rust desktop apps, Android UI, 3D WebGL &amp; AI tooling.</text>\n` +
-    `    ${pillsSvg}\n` +
-    `    <text x="34" y="232" fill="${c.cyan}" class="m" font-size="11.5" font-weight="600">portofolio-adharafi.vercel.app ↗</text>\n` +
-    `    ${isoSvg}\n` +
-    `    <rect x="608" y="204" width="280" height="40" rx="10" fill="${c.surface}" stroke="${c.border}" stroke-width="1"/>\n` +
-    `    <text x="748" y="220" text-anchor="middle" fill="${c.subtle}" class="m" font-size="8.5" letter-spacing="1.4">LIVE TELEMETRY</text>\n` +
-    `    <text x="748" y="236" text-anchor="middle" fill="${c.ink}" class="m" font-size="10.5" font-weight="600">${esc(readout)}</text>`;
-
-  return cardShell(W, H, `${data.user.name} — GitHub profile hero (${mode})`, c, css, body, defs);
+  return cardFrame(450, 460, `${streakText} longest streak. Always shipping.`, MINT, '', 44, '', bg, fg);
 }
 
-function renderStats(data, mode) {
-  const c = theme(mode);
-  const W = 460;
-  const H = 224;
-  const badge = pill(356, 20, '12M ROLLING', {
-    bg: c.cyanSoft,
-    stroke: c.cyanStroke,
-    fg: c.cyan,
-    h: 20,
-    rx: 5,
-    fontSize: 9.5,
-    padX: 7,
-    charW: 5.8,
-    cls: 'm',
-    weight: '700'
-  });
+function renderLanguages(data) {
+  const langs = (data.languages || []).slice(0, 5);
+  const top = langs[0] || { name: 'Code', percent: 0 };
+  const palette = [MINT, GOLD, CORAL, SKY, CREAM];
 
-  const contribText = data.totals.contributions === null ? '—' : fmt(data.totals.contributions);
+  const bg =
+    `<g class="fade" style="animation-delay:0.00s">` +
+    `<filter id="lbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="72"/></filter>` +
+    `<circle cx="770" cy="40" r="160" fill="${SKY}" fill-opacity="0.45" filter="url(#lbl)"/></g>` +
+    `<g class="pop" style="animation-delay:0.16s"><g class="float" style="animation-delay:1.1s">` +
+    `<circle cx="802" cy="30" r="78" fill="${CORAL}"/></g></g>` +
+    `<g class="spin" style="animation-delay:0.28s"><g transform="rotate(-22 678 96)">` +
+    `<rect x="628" y="76" width="100" height="40" rx="20" fill="${MINT}"/></g></g>` +
+    `<g class="spin" style="animation-delay:0.36s"><path d="${sparkle(566, 70, 14, GOLD)}" fill="${GOLD}"/></g>`;
 
-  // Build 12-month sparkline from calendar
-  const monthBuckets = new Map();
-  for (const d of data.calendar || []) {
-    const key = d.date.slice(0, 7);
-    monthBuckets.set(key, (monthBuckets.get(key) || 0) + (d.contributionCount || 0));
-  }
-  const monthEntries = [...monthBuckets.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-12);
-  const maxMonth = Math.max(1, ...monthEntries.map(([, v]) => v));
-  const sparkX = 236;
-  const sparkBaseY = 108;
-  const barW = 11;
-  const barGap = 5;
-  let sparkSvg = `<line x1="${sparkX}" y1="${sparkBaseY}" x2="${sparkX + 12 * barW + 11 * barGap}" y2="${sparkBaseY}" stroke="${c.hair}" stroke-width="1"/>`;
-  if (monthEntries.length) {
-    const offset = 12 - monthEntries.length;
-    monthEntries.forEach(([ym, val], i) => {
-      const idx = offset + i;
-      const bx = sparkX + idx * (barW + barGap);
-      const bh = val > 0 ? Math.max(5, Math.round((val / maxMonth) * 46)) : 3;
-      const fill = val === 0 ? c.empty : (val === maxMonth ? c.emerald : c.cyan);
-      sparkSvg += `<rect x="${bx}" y="${sparkBaseY - bh}" width="${barW}" height="${bh}" rx="2.5" fill="${fill}" opacity="${val === 0 ? 1 : 0.92}"><title>${esc(ym)}: ${val}</title></rect>`;
-    });
-  } else {
-    for (let i = 0; i < 12; i++) {
-      const bx = sparkX + i * (barW + barGap);
-      sparkSvg += `<rect x="${bx}" y="${sparkBaseY - 3}" width="${barW}" height="3" rx="1.5" fill="${c.empty}"/>`;
-    }
+  let bx = 42;
+  const barW = 800;
+  let segs = '';
+  for (let i = 0; i < langs.length; i++) {
+    const w = barW * (langs[i].percent / 100);
+    segs += `<rect x="${bx.toFixed(1)}" y="144" width="${Math.max(2, w).toFixed(1)}" height="18" fill="${palette[i] || CREAM}"/>`;
+    bx += w;
   }
 
-  const kpis = [
-    { label: 'COMMITS', value: data.totals.contributions === null ? '—' : fmt(data.totals.commits) },
-    { label: 'REPOS', value: fmt(data.user.repositories) },
-    { label: 'PULL REQ', value: data.totals.contributions === null ? '—' : fmt(data.totals.pullRequests) },
-    { label: 'FOLLOWERS', value: fmt(data.user.followers) }
-  ];
-  let kpiSvg = '';
-  kpis.forEach((k, i) => {
-    const tx = 26 + i * (96 + 8);
-    kpiSvg +=
-      `<rect x="${tx}" y="138" width="96" height="60" rx="10" fill="${c.surface}" stroke="${c.border}" stroke-width="1"/>` +
-      `<text x="${tx + 12}" y="158" fill="${c.subtle}" class="m" font-size="9.5" letter-spacing="0.8">${esc(k.label)}</text>` +
-      `<text x="${tx + 12}" y="185" fill="${c.ink}" class="s" font-size="20" font-weight="700">${esc(k.value)}</text>`;
-  });
+  let px = 42;
+  let pillsSvg = '';
+  for (let i = 0; i < langs.length; i++) {
+    const l = langs[i];
+    const txt = `${l.name} ${l.percent.toFixed(1)}%`;
+    const pw = Math.max(82, Math.round(txt.length * 6.9 + 34));
+    pillsSvg +=
+      `<rect x="${px}" y="184" width="${pw}" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.14"/>` +
+      `<circle cx="${px + 16}" cy="200" r="4.5" fill="${palette[i] || CREAM}"/>` +
+      `<text x="${px + 28}" y="204" fill="${CREAM}" class="m" font-size="11.5" font-weight="700">${esc(txt)}</text>`;
+    px += pw + 10;
+  }
 
-  const body =
-    `    <text x="26" y="34" fill="${c.muted}" class="m" font-size="10.5" letter-spacing="1.2">01 / TELEMETRY</text>\n` +
-    `    ${badge.svg}\n` +
-    `    <text x="26" y="92" fill="${c.cyan}" class="s" font-size="38" font-weight="800" letter-spacing="-0.8">${esc(contribText)}</text>\n` +
-    `    <text x="26" y="110" fill="${c.muted}" class="m" font-size="11">contributions</text>\n` +
-    `    ${sparkSvg}\n` +
-    `    <text x="424" y="120" text-anchor="end" fill="${c.subtle}" class="m" font-size="8.5" letter-spacing="0.8">MONTHLY CADENCE</text>\n` +
-    `    <line x1="26" y1="125" x2="434" y2="125" stroke="${c.hair}" stroke-width="1"/>\n` +
-    `    ${kpiSvg}`;
-
-  return cardShell(W, H, `GitHub telemetry: ${contribText} contributions (${mode})`, c, '', body);
-}
-
-function renderFocus(data, mode) {
-  const c = theme(mode);
-  const W = 460;
-  const H = 224;
-  const badge = pill(368, 20, 'SHIPPING', {
-    bg: c.emeraldSoft,
-    stroke: c.emeraldStroke,
-    fg: c.emerald,
-    h: 20,
-    rx: 5,
-    fontSize: 9.5,
-    padX: 8,
-    charW: 5.9,
+  const nameEstW = Math.round(top.name.length * 29.5 + 16);
+  const topPctPill = pillEl(42 + nameEstW, 74, `${top.percent.toFixed(1)}%`, {
+    bg: MINT,
+    fg: CHARCOAL,
+    h: 34,
+    rx: 17,
+    fontSize: 14,
+    padX: 16,
+    charW: 7.4,
     cls: 'm',
-    weight: '700'
+    weight: '800'
   });
 
-  const tracks = [
-    { tag: 'SYS', title: 'brave-rust', detail: 'WebView2 browser + adblock', accent: 'amber' },
-    { tag: 'AI', title: 'MCP Tooling', detail: '39-server pack & CLI', accent: 'cyan' },
-    { tag: 'WEB', title: 'Full-Stack & 3D', detail: 'Next.js · Laravel-Go · WebGL', accent: 'emerald' },
-    { tag: 'MOB', title: 'Android & Apps', detail: 'Jetpack Compose · Expo', accent: 'sky' }
-  ];
+  const fg =
+    `<defs><clipPath id="langBar"><rect x="42" y="144" width="${barW}" height="18" rx="9"/></clipPath></defs>` +
+    `<g class="fade" style="animation-delay:0.06s">` +
+    `<text x="42" y="48" fill="${CREAM}" fill-opacity="0.78" class="m" font-size="11" font-weight="700" letter-spacing="1.2">TOP LANGUAGES · OWN PUBLIC REPOSITORIES</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s">` +
+    `<text x="42" y="116" fill="${CREAM}" class="s" font-size="52" font-weight="900" letter-spacing="-1.8">${esc(top.name)}</text>` +
+    `${topPctPill.svg}</g>` +
+    `<g class="fade" style="animation-delay:0.24s">` +
+    `<rect x="42" y="144" width="${barW}" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.16"/>` +
+    `<g clip-path="url(#langBar)">${segs}</g></g>` +
+    `<g class="rise" style="animation-delay:0.32s">${pillsSvg}</g>`;
 
-  let rowsSvg = '';
-  tracks.forEach((t, i) => {
-    const ry = 56 + i * 38;
-    const ac = accentTokens(c, t.accent);
-    rowsSvg +=
-      `<rect x="26" y="${ry}" width="408" height="32" rx="8" fill="${c.surface}" stroke="${c.border}" stroke-width="1"/>` +
-      `<rect x="34" y="${ry + 6}" width="38" height="20" rx="5" fill="${ac.bg}" stroke="${ac.st}" stroke-width="1"/>` +
-      `<text x="53" y="${ry + 19.5}" text-anchor="middle" fill="${ac.fg}" class="m" font-size="9.5" font-weight="700">${esc(t.tag)}</text>` +
-      `<text x="84" y="${ry + 20}" fill="${c.ink}" class="s" font-size="12" font-weight="700">${esc(t.title)}</text>` +
-      `<text x="192" y="${ry + 20}" fill="${c.muted}" class="m" font-size="10.2">· ${esc(t.detail)}</text>`;
-  });
-
-  const body =
-    `    <text x="26" y="34" fill="${c.muted}" class="m" font-size="10.5" letter-spacing="1.2">02 / ACTIVE TRACKS</text>\n` +
-    `    ${badge.svg}\n` +
-    `    ${rowsSvg}`;
-
-  return cardShell(W, H, `Active development tracks (${mode})`, c, '', body);
+  return cardFrame(900, 266, `Top languages: ${langs.map(l => l.name).join(', ')}`, ROYAL, '', 44, '', bg, fg);
 }
+
+function renderFooter() {
+  const bg =
+    `<g class="fade" style="animation-delay:0.00s">` +
+    `<filter id="fbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>` +
+    `<circle cx="754" cy="110" r="155" fill="${COBALT}" fill-opacity="0.65" filter="url(#fbl)"/></g>` +
+    `<g class="pop" style="animation-delay:0.16s"><g class="float" style="animation-delay:1.2s">` +
+    `<circle cx="766" cy="116" r="78" fill="${MINT}"/></g></g>` +
+    `<g class="spin" style="animation-delay:0.28s"><g transform="rotate(26 654 196)">` +
+    `<rect x="606" y="174" width="96" height="44" rx="22" fill="${CORAL}"/></g></g>` +
+    `<g class="spin" style="animation-delay:0.38s"><path d="${sparkle(578, 86, 17, GOLD)}" fill="${GOLD}"/></g>`;
+
+  const fg =
+    `<g class="fade" style="animation-delay:0.06s">` +
+    `<text x="46" y="56" fill="${MINT}" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">OPEN FOR COLLAB · LET&apos;S SHIP</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s">` +
+    `<text x="46" y="124" fill="${CREAM}" class="s" font-size="52" font-weight="900" letter-spacing="-2">Let&apos;s build</text>` +
+    `<text x="46" y="182" fill="${CREAM}" class="s" font-size="52" font-weight="900" letter-spacing="-2">something bold.</text></g>` +
+    `<g class="rise" style="animation-delay:0.22s">` +
+    `<text x="46" y="226" fill="${MUTED_DARK}" class="s" font-size="14.5">Web platforms, Rust desktop apps, Android UI, 3D WebGL &amp; AI tooling.</text></g>`;
+
+  return cardFrame(900, 286, "Let's build something bold.", CHARCOAL, '', 44, '', bg, fg);
+}
+
+function renderCta(label, iconPath, badgeBg, badgeInk) {
+  const fg =
+    `<g class="pop" style="animation-delay:0.00s"><path transform="translate(24 18) scale(1)" d="${iconPath}" fill="${CREAM}"/></g>` +
+    `<g class="rise" style="animation-delay:0.06s"><text x="58" y="36" fill="${CREAM}" class="s" font-size="17" font-weight="800" letter-spacing="-0.4">${esc(label)}</text></g>` +
+    `<g class="pop" style="animation-delay:0.12s">` +
+    `<circle cx="253" cy="30" r="15" fill="${badgeBg}"/>` +
+    `<path d="M248.5 34.5L257.5 25.5M250.5 25.5H257.5V32.5" fill="none" stroke="${badgeInk}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  return cardFrame(300, 76, label, CHARCOAL, '', 30, '', '', fg);
+}
+
+// --- B. Dark / Light Adaptive Cards ---
 
 function renderActivity(data, mode) {
-  const c = theme(mode);
-  const W = 920;
-  const H = 296;
+  const c = surfaceTheme(mode);
+  const W = 900;
+  const H = 286;
+  const iw = W - 16;
   const days = data.calendar || [];
   const max = Math.max(1, ...days.map(d => d.contributionCount || 0));
   const weekCount = days.length ? Math.max(1, ...days.map(d => d.weekIndex || 0)) + 1 : 53;
   const cell = 10;
   const gap = 3;
   const stepPx = cell + gap;
-  const y0 = 78;
   const gridWidth = weekCount * cell + (weekCount - 1) * gap;
-  const x0 = Math.max(52, Math.round((W - gridWidth) / 2));
+  const x0 = Math.max(54, Math.round((iw - gridWidth) / 2));
+  const y0 = 92;
 
   const snake = buildSnakePath(days, weekCount);
   const animCssParts = [
     `:root{--ce:${c.empty};--c1:${c.levels[0]};--c2:${c.levels[1]};--c3:${c.levels[2]};--c4:${c.levels[3]};--cs:${c.snake}}`,
-    `.label{font-size:10.5px;letter-spacing:1.2px}`,
-    `.small{font-size:11.5px}.body{font-size:12.5px}`,
     `.c{shape-rendering:geometricPrecision;fill:var(--ce);animation:none ${snake.durationMs}ms linear infinite}`,
     `.s-seg{shape-rendering:geometricPrecision;fill:var(--cs);animation:none ${snake.durationMs}ms linear infinite}`
   ];
@@ -482,7 +530,7 @@ function renderActivity(data, mode) {
         seen.add(m);
         if (mx - lastMonthX >= 28 && mx <= x0 + gridWidth - 18) {
           const name = new Date(day.date + 'T00:00:00Z').toLocaleString('en', { month: 'short', timeZone: 'UTC' });
-          monthSvg += `<text x="${mx}" y="67" fill="${c.muted}" class="m" font-size="10.5">${name}</text>`;
+          monthSvg += `<text x="${mx}" y="80" fill="${c.subtle}" class="m" font-size="10.5">${name}</text>`;
           lastMonthX = mx;
         }
       }
@@ -502,24 +550,24 @@ function renderActivity(data, mode) {
           `@keyframes ${cid}{0%,${tPre}%{fill:var(--ce)}${tHit.toFixed(2)}%,${tFlash}%{fill:var(--cs)}${tLit}%,96.5%{fill:var(--c${level})}99.5%,100%{fill:var(--ce)}}`,
           `.c.${cid}{animation-name:${cid}}`
         );
-        gridSvg += `<rect class="c ${cid}" x="${gx}" y="${gy}" width="${cell}" height="${cell}" rx="2"/>`;
+        gridSvg += `<rect class="c ${cid}" x="${gx}" y="${gy}" width="${cell}" height="${cell}" rx="2.5"/>`;
       } else {
-        gridSvg += `<rect x="${gx}" y="${gy}" width="${cell}" height="${cell}" rx="2" fill="${c.empty}"/>`;
+        gridSvg += `<rect x="${gx}" y="${gy}" width="${cell}" height="${cell}" rx="2.5" fill="${c.empty}"/>`;
       }
     }
   } else {
     for (let w = 0; w < weekCount; w++) {
       for (let d = 0; d < 7; d++) {
-        gridSvg += `<rect x="${w * stepPx}" y="${d * stepPx}" width="${cell}" height="${cell}" rx="2" fill="${c.empty}"/>`;
+        gridSvg += `<rect x="${w * stepPx}" y="${d * stepPx}" width="${cell}" height="${cell}" rx="2.5" fill="${c.empty}"/>`;
       }
     }
   }
 
   const segments = [
-    { id: 's0', offset: 0, x: -0.5, y: -0.5, size: 11, rx: 3.2, op: 1 },
-    { id: 's1', offset: 1, x: 0.2, y: 0.2, size: 9.6, rx: 2.8, op: 0.88 },
-    { id: 's2', offset: 2, x: 0.9, y: 0.9, size: 8.2, rx: 2.4, op: 0.72 },
-    { id: 's3', offset: 3, x: 1.6, y: 1.6, size: 6.8, rx: 2.0, op: 0.52 }
+    { id: 's0', offset: 0, x: -0.5, y: -0.5, size: 11, rx: 3.4, op: 1 },
+    { id: 's1', offset: 1, x: 0.2, y: 0.2, size: 9.6, rx: 3.0, op: 0.88 },
+    { id: 's2', offset: 2, x: 0.9, y: 0.9, size: 8.2, rx: 2.5, op: 0.72 },
+    { id: 's3', offset: 3, x: 1.6, y: 1.6, size: 6.8, rx: 2.1, op: 0.52 }
   ];
   let snakeSvg = '';
   for (const seg of segments) {
@@ -529,269 +577,293 @@ function renderActivity(data, mode) {
   }
 
   const contribText = data.totals.contributions === null
-    ? 'SYNC PENDING'
-    : `${fmt(data.totals.contributions)} CONTRIBUTIONS`;
+    ? 'sync pending'
+    : `${fmt(data.totals.contributions)} contributions`;
+  const summary = data.totals.contributions === null
+    ? `${fmt(data.user.repositories)} repositories · ${fmt(data.user.followers)} followers`
+    : `${fmt(data.totals.commits)} commits · ${fmt(data.totals.pullRequests)} PRs · ${fmt(data.totals.issues)} issues · ${fmt(data.totals.reviews)} reviews`;
 
-  const labelX = Math.max(26, x0 - 24);
-  const langs = (data.languages || []).slice(0, 5);
-  const barX = 26;
-  const barW = 868;
-  const barY = 212;
-  const barH = 11;
-  const barColors = [c.cyan, c.emerald, c.amber, c.sky, c.subtle];
+  const legend = [c.empty, ...c.levels]
+    .map((col, i) => `<rect x="${764 + i * 14}" y="220" width="10" height="10" rx="2.5" fill="${col}"/>`)
+    .join('');
 
-  let bx = barX;
-  let barSegs = '';
-  for (let i = 0; i < langs.length; i++) {
-    const w = barW * (langs[i].percent / 100);
-    barSegs += `<rect x="${bx.toFixed(1)}" y="${barY}" width="${Math.max(1, w).toFixed(1)}" height="${barH}" fill="${barColors[i] || c.subtle}"/>`;
-    bx += w;
-  }
+  const labelX = Math.max(30, x0 - 22);
+  const fg =
+    `<text x="42" y="42" fill="${c.ink}" class="s" font-size="20" font-weight="800" letter-spacing="-0.4">Contribution snake</text>` +
+    `<text x="842" y="41" text-anchor="end" fill="${c.subtle}" class="m" font-size="11.5" font-weight="700">${esc(contribText)}</text>` +
+    `<line x1="42" y1="56" x2="842" y2="56" stroke="${c.hair}" stroke-width="1"/>` +
+    monthSvg +
+    `<g transform="translate(${x0},${y0})">${gridSvg}${snakeSvg}</g>` +
+    `<text x="${labelX}" y="${y0 + 1 * stepPx + 8.5}" fill="${c.subtle}" class="m" font-size="10">M</text>` +
+    `<text x="${labelX}" y="${y0 + 3 * stepPx + 8.5}" fill="${c.subtle}" class="m" font-size="10">W</text>` +
+    `<text x="${labelX}" y="${y0 + 5 * stepPx + 8.5}" fill="${c.subtle}" class="m" font-size="10">F</text>` +
+    `<line x1="42" y1="198" x2="842" y2="198" stroke="${c.hair}" stroke-width="1"/>` +
+    `<text x="42" y="229" fill="${c.muted}" class="m" font-size="11.5">${esc(summary)}</text>` +
+    `<text x="754" y="229" text-anchor="end" fill="${c.subtle}" class="m" font-size="10">Less</text>` +
+    legend +
+    `<text x="842" y="229" text-anchor="end" fill="${c.subtle}" class="m" font-size="10">More</text>`;
 
-  let legendSvg = '';
-  let lx = 26;
-  for (let i = 0; i < langs.length; i++) {
-    const l = langs[i];
-    const col = barColors[i] || c.subtle;
-    const text = `${l.name} ${l.percent.toFixed(1)}%`;
-    legendSvg +=
-      `<circle cx="${lx + 4}" cy="243" r="3.5" fill="${col}"/>` +
-      `<text x="${lx + 13}" y="247" fill="${i === 0 ? c.ink : c.muted}" class="m small" font-weight="${i === 0 ? '600' : '400'}">${esc(text)}</text>`;
-    lx += Math.min(186, Math.max(118, 34 + text.length * 7.1));
-  }
-
-  const secondary = data.totals.contributions === null
-    ? `repositories ${fmt(data.user.repositories)}   followers ${fmt(data.user.followers)}`
-    : `commits ${fmt(data.totals.commits)}   PR ${fmt(data.totals.pullRequests)}   issues ${fmt(data.totals.issues)}   reviews ${fmt(data.totals.reviews)}`;
-
-  const defs = `<clipPath id="barClip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4"/></clipPath>`;
-
-  const body =
-    `    <text x="26" y="34" fill="${c.muted}" class="m label">03 / ACTIVITY &amp; CODE MASS</text>\n` +
-    `    <text x="894" y="34" text-anchor="end" fill="${c.ink}" class="m body" font-weight="600">${esc(contribText)}</text>\n` +
-    `    <line x1="26" y1="48" x2="894" y2="48" stroke="${c.hair}" stroke-width="1"/>\n` +
-    `    ${monthSvg}\n` +
-    `    <g transform="translate(${x0},${y0})">${gridSvg}${snakeSvg}</g>\n` +
-    `    <text x="${labelX}" y="${y0 + 1 * stepPx + 9}" fill="${c.subtle}" class="m" font-size="10">M</text>` +
-    `<text x="${labelX}" y="${y0 + 3 * stepPx + 9}" fill="${c.subtle}" class="m" font-size="10">W</text>` +
-    `<text x="${labelX}" y="${y0 + 5 * stepPx + 9}" fill="${c.subtle}" class="m" font-size="10">F</text>\n` +
-    `    <line x1="26" y1="181" x2="894" y2="181" stroke="${c.hair}" stroke-width="1"/>\n` +
-    `    <text x="26" y="201" fill="${c.muted}" class="m label">CODE MASS / OWN PUBLIC REPOSITORIES</text>\n` +
-    `    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${c.empty}"/>\n` +
-    `    <g clip-path="url(#barClip)">${barSegs}</g>\n` +
-    `    ${legendSvg}\n` +
-    `    <text x="26" y="272" fill="${c.subtle}" class="m small">${esc(secondary)}</text>`;
-
-  return cardShell(W, H, `${data.user.login} rolling year GitHub activity (${mode})`, c, animCssParts.join(''), body, defs);
+  return cardFrame(W, H, `${data.user.login} animated contribution snake (${mode})`, c.card, c.border, 42, animCssParts.join(''), '', fg);
 }
 
-function renderStack(mode) {
-  const c = theme(mode);
-  const W = 920;
-  const H = 178;
+function renderNow(mode) {
+  const c = surfaceTheme(mode);
+  const rings = [40, 56, 72, 88]
+    .map(r => `<circle cx="890" cy="-8" r="${r}" fill="none" stroke="${c.ring}" stroke-width="1.5" stroke-opacity="0.48"/>`)
+    .join('');
+  const bg = `<g class="spin" style="animation-delay:0.25s">${rings}</g>`;
+
   const cols = [
-    {
-      title: 'LANGUAGES',
-      accent: 'cyan',
-      lines: ['TypeScript · JavaScript', 'Rust · Go · PHP', 'Kotlin · Python']
-    },
-    {
-      title: 'WEB & 3D',
-      accent: 'emerald',
-      lines: ['Next.js · React · Vite', 'Laravel · Inertia.js', 'Tailwind · Three.js']
-    },
-    {
-      title: 'MOBILE & SYS',
-      accent: 'amber',
-      lines: ['Jetpack Compose', 'Expo · WebView2', 'FastAPI · REST APIs']
-    },
-    {
-      title: 'INFRA & CRAFT',
-      accent: 'sky',
-      lines: ['Git · Docker · MCP', 'Supabase · Firebase', 'Figma · UI/UX Design']
-    }
+    ['SHIPPING', 'brave-rust v0.2.0', '~4.1 MB Rust + WebView2 browser', MINT],
+    ['AI WORKFLOWS', 'Antigravity MCP Pack', '39 MCP servers & Node CLI', COBALT],
+    ['EXPLORING', 'Systems & 3D Web', 'Laravel-Go · Three.js · Compose', CORAL]
   ];
+  const colsSvg = cols.map(([kicker, title, desc, dot], i) => {
+    const x = 42 + i * 282;
+    return (
+      `<g class="rise" style="animation-delay:${(0.10 + i * 0.08).toFixed(2)}s">` +
+      `<circle cx="${x + 5}" cy="76" r="4" fill="${dot}"/>` +
+      `<text x="${x + 16}" y="80" fill="${c.subtle}" class="m" font-size="10.5" font-weight="700" letter-spacing="0.9">${esc(kicker)}</text>` +
+      `<text x="${x}" y="110" fill="${c.ink}" class="s" font-size="18.5" font-weight="800" letter-spacing="-0.4">${esc(title)}</text>` +
+      `<text x="${x}" y="134" fill="${c.muted}" class="s" font-size="12.5">${esc(desc)}</text>` +
+      `</g>`
+    );
+  }).join('');
 
-  let colsSvg = '';
-  cols.forEach((col, i) => {
-    const x = 24 + i * (206 + 16);
-    const ac = accentTokens(c, col.accent);
-    colsSvg +=
-      `<rect x="${x}" y="52" width="206" height="106" rx="10" fill="${c.surface}" stroke="${c.border}" stroke-width="1"/>` +
-      `<circle cx="${x + 16}" cy="72" r="3.5" fill="${ac.fg}"/>` +
-      `<text x="${x + 26}" y="75.5" fill="${c.ink}" class="m" font-size="10.5" font-weight="700" letter-spacing="0.9">${esc(col.title)}</text>` +
-      `<line x1="${x + 14}" y1="86" x2="${x + 192}" y2="86" stroke="${c.hair}" stroke-width="1"/>` +
-      col.lines.map((line, li) =>
-        `<text x="${x + 16}" y="${107 + li * 20}" fill="${c.muted}" class="s" font-size="12">${esc(line)}</text>`
-      ).join('');
-  });
+  const fg =
+    `<g class="rise" style="animation-delay:0.00s">` +
+    `<text x="42" y="42" fill="${c.subtle}" class="m" font-size="11" font-weight="700" letter-spacing="1.2">NOW · WHAT I&apos;M WORKING ON</text></g>` +
+    colsSvg;
 
-  const body =
-    `    <text x="26" y="34" fill="${c.muted}" class="m" font-size="10.5" letter-spacing="1.2">04 / TECH STACK</text>\n` +
-    `    <text x="894" y="34" text-anchor="end" fill="${c.subtle}" class="m" font-size="10.5" letter-spacing="1.2">CORE TOOLKIT</text>\n` +
-    `    ${colsSvg}`;
+  return cardFrame(900, 196, "Now: what I'm working on", c.card, c.border, 42, '', bg, fg);
+}
 
-  return cardShell(W, H, `AdhaRafi core tech stack (${mode})`, c, '', body);
+function renderHeader(title, subtitle, starColor, mode) {
+  const c = surfaceTheme(mode);
+  const fg =
+    `<g class="spin" style="animation-delay:0.10s"><path d="${sparkle(42, 42, 11, starColor)}" fill="${starColor}"/></g>` +
+    `<g class="rise" style="animation-delay:0.00s"><text x="64" y="51" fill="${c.ink}" class="s" font-size="28" font-weight="800" letter-spacing="-0.9">${esc(title)}</text></g>` +
+    `<g class="fade" style="animation-delay:0.06s"><text x="844" y="47" text-anchor="end" fill="${c.subtle}" class="m" font-size="11.5" letter-spacing="0.5">${esc(subtitle)}</text></g>`;
+  return cardFrame(900, 100, title, c.card, c.border, 42, '', '', fg);
 }
 
 const PROJECTS = [
   {
     id: 'mcp',
     num: '01',
-    category: 'AI TOOLING',
+    cat: 'AI TOOLING',
+    band: MINT,
+    bandInk: CHARCOAL,
     title: 'Antigravity MCP Pack',
     desc1: '39 MCP servers, 7 bundles & a',
     desc2: 'zero-dep Node.js CLI installer.',
-    tags: ['Node.js', 'MCP', 'CLI'],
-    accent: 'cyan'
+    tags: ['Node.js', 'MCP', 'CLI']
   },
   {
     id: 'brave',
     num: '02',
-    category: 'SYSTEMS',
-    title: 'brave-rust',
-    badge: 'v0.2.0',
+    cat: 'SYSTEMS',
+    band: CORAL,
+    bandInk: CREAM,
+    title: 'brave-rust v0.2.0',
     desc1: '~4.1 MB bloat-free Windows',
     desc2: 'browser with Shields & MV3.',
-    tags: ['Rust', 'WebView2', 'MV3'],
-    accent: 'amber'
+    tags: ['Rust', 'WebView2', 'MV3']
   },
   {
     id: 'portfolio',
     num: '03',
-    category: '3D WEB',
+    cat: '3D WEB',
+    band: COBALT,
+    bandInk: CREAM,
     title: 'Personal Portfolio',
-    badge: 'LIVE',
     desc1: 'Interactive developer & UI/UX',
     desc2: 'showcase with 3D WebGL scenes.',
-    tags: ['Next.js', 'Three.js', 'TS'],
-    accent: 'emerald'
+    tags: ['Next.js', 'Three.js', 'TS']
   },
   {
     id: 'villa',
     num: '04',
-    category: 'GAME DEV',
+    cat: 'GAME DEV',
+    band: GOLD,
+    bandInk: CHARCOAL,
     title: 'Villa Mawar',
-    badge: 'PLAY',
     desc1: '2D pixel-art detective mystery',
     desc2: 'with Canvas & math puzzles.',
-    tags: ['Canvas', 'Pixel Art', 'Game'],
-    accent: 'sky'
+    tags: ['Canvas', 'Pixel Art', 'Game']
   },
   {
     id: 'laravelgo',
     num: '05',
-    category: 'BACKEND',
+    cat: 'BACKEND',
+    band: SKY,
+    bandInk: CHARCOAL,
     title: 'Laravel for Go',
     desc1: 'Full-stack Go web architecture',
     desc2: 'paired with Inertia.js & React.',
-    tags: ['Go', 'Inertia', 'React'],
-    accent: 'cyan'
+    tags: ['Go', 'Inertia', 'React']
   },
   {
     id: 'wengpixel',
     num: '06',
-    category: 'ANDROID',
+    cat: 'ANDROID',
+    band: MINT,
+    bandInk: CHARCOAL,
     title: 'WengPixel',
     desc1: 'Native Android AI background',
     desc2: 'remover & image upscaler app.',
-    tags: ['Kotlin', 'Compose', 'FastAPI'],
-    accent: 'emerald'
+    tags: ['Kotlin', 'Compose', 'FastAPI']
   }
 ];
 
-function renderProjectCard(proj, mode) {
-  const c = theme(mode);
-  const W = 306;
-  const H = 184;
-  const ac = accentTokens(c, proj.accent);
+function renderProject(p, mode) {
+  const c = surfaceTheme(mode);
+  const bandPath = squircle(264, 92, 30, 10, 10);
+  const catW = Math.max(58, Math.round(p.cat.length * 6.2 + 16));
+  const catX = 258 - catW;
 
-  let badgeSvg = '';
-  if (proj.badge) {
-    const bw = Math.max(36, Math.round(proj.badge.length * 5.8 + 12));
-    const bx = 266 - bw;
-    badgeSvg =
-      `<rect x="${bx}" y="19" width="${bw}" height="18" rx="4.5" fill="${ac.bg}" stroke="${ac.st}" stroke-width="1"/>` +
-      `<text x="${bx + bw / 2}" y="31.5" text-anchor="middle" fill="${ac.fg}" class="m" font-size="9" font-weight="700">${esc(proj.badge)}</text>`;
-  }
-
-  let px = 22;
-  let tagsSvg = '';
-  for (const tag of proj.tags) {
-    const p = pill(px, 142, tag, {
+  let tx = 24;
+  const tagsSvg = p.tags.map(tag => {
+    const el = pillEl(tx, 196, tag, {
       bg: c.surface,
       stroke: c.border,
       fg: c.muted,
-      h: 20,
-      rx: 5,
-      fontSize: 9.8,
-      padX: 8,
-      charW: 5.8,
+      h: 22,
+      rx: 11,
+      fontSize: 10,
+      padX: 10,
+      charW: 5.9,
       cls: 'm',
-      weight: '500'
+      weight: '600'
     });
-    tagsSvg += p.svg;
-    px += p.w + 6;
-  }
+    tx += el.w + 6;
+    return el.svg;
+  }).join('');
 
-  const body =
-    `    <text x="22" y="32" fill="${c.subtle}" class="m" font-size="10" letter-spacing="0.9">${esc(proj.num)} · ${esc(proj.category)}</text>\n` +
-    `    ${badgeSvg}\n` +
-    `    <text x="284" y="32" text-anchor="end" fill="${c.muted}" class="m" font-size="12">↗</text>\n` +
-    `    <rect x="22" y="48" width="3" height="28" rx="1.5" fill="${ac.fg}"/>\n` +
-    `    <text x="34" y="67" fill="${c.ink}" class="s" font-size="16" font-weight="700">${esc(proj.title)}</text>\n` +
-    `    <text x="22" y="96" fill="${c.muted}" class="s" font-size="12">${esc(proj.desc1)}</text>\n` +
-    `    <text x="22" y="114" fill="${c.muted}" class="s" font-size="12">${esc(proj.desc2)}</text>\n` +
-    `    <line x1="22" y1="132" x2="284" y2="132" stroke="${c.hair}" stroke-width="1"/>\n` +
-    `    ${tagsSvg}`;
+  const fg =
+    `<defs><clipPath id="band"><path d="${bandPath}"/></clipPath></defs>` +
+    `<g class="fade" style="animation-delay:0.00s"><path d="${bandPath}" fill="${p.band}"/></g>` +
+    `<g clip-path="url(#band)"><g class="pop" style="animation-delay:0.18s"><circle cx="242" cy="28" r="46" fill="#FFFFFF" fill-opacity="0.22"/></g></g>` +
+    `<g class="rise" style="animation-delay:0.06s"><text x="26" y="82" fill="${p.bandInk}" class="s" font-size="58" font-weight="900" letter-spacing="-2">${esc(p.num)}</text></g>` +
+    `<g class="fade" style="animation-delay:0.14s">` +
+    `<rect x="${catX}" y="22" width="${catW}" height="20" rx="10" fill="${p.bandInk}" fill-opacity="0.16"/>` +
+    `<text x="${catX + catW / 2}" y="35" text-anchor="middle" fill="${p.bandInk}" class="m" font-size="9" font-weight="800">${esc(p.cat)}</text></g>` +
+    `<g class="rise" style="animation-delay:0.12s"><text x="24" y="136" fill="${c.ink}" class="s" font-size="18" font-weight="800" letter-spacing="-0.4">${esc(p.title)}</text></g>` +
+    `<g class="rise" style="animation-delay:0.18s">` +
+    `<text x="24" y="159" fill="${c.muted}" class="s" font-size="12.2">${esc(p.desc1)}</text>` +
+    `<text x="24" y="177" fill="${c.muted}" class="s" font-size="12.2">${esc(p.desc2)}</text></g>` +
+    `<g class="fade" style="animation-delay:0.24s">${tagsSvg}</g>`;
 
-  return cardShell(W, H, `${proj.title}: ${proj.desc1} ${proj.desc2} (${mode})`, c, '', body);
+  return cardFrame(300, 252, `${p.title}: ${p.desc1} ${p.desc2} (${mode})`, c.card, c.border, 42, '', '', fg);
 }
 
-const CONNECTS = [
-  { id: 'portfolio', label: 'Portfolio', subtitle: 'portofolio-adharafi.vercel.app', accent: 'cyan' },
-  { id: 'github', label: 'Repositories', subtitle: 'github.com/AdhaRafi', accent: 'emerald' },
-  { id: 'instagram', label: 'Instagram', subtitle: '@rafiiwow_', accent: 'amber' }
-];
+function renderStack(mode) {
+  const c = surfaceTheme(mode);
+  const rows = [
+    { label: 'LANGUAGES', bg: MINT, fg: CHARCOAL, items: ['TypeScript', 'JavaScript', 'Rust', 'Go', 'PHP', 'Kotlin', 'Python', 'HTML', 'CSS'] },
+    { label: 'WEB & 3D', bg: COBALT, fg: CREAM, items: ['Next.js', 'React', 'Laravel', 'Inertia.js', 'Tailwind', 'Three.js', 'WebGL', 'Vite'] },
+    { label: 'MOBILE & SYS', bg: CORAL, fg: CREAM, items: ['Jetpack Compose', 'Expo', 'WebView2', 'FastAPI', 'REST API', 'Node.js'] },
+    { label: 'INFRA & CRAFT', bg: GOLD, fg: CHARCOAL, items: ['Git', 'GitHub Actions', 'Docker', 'MCP', 'Supabase', 'Firebase', 'Figma'] }
+  ];
 
-function renderConnectCard(item, mode) {
-  const c = theme(mode);
-  const W = 306;
-  const H = 76;
-  const ac = accentTokens(c, item.accent);
+  const rowsSvg = rows.map((row, ri) => {
+    const ry = 26 + ri * 40;
+    const catPill = pillEl(36, ry, row.label, {
+      bg: row.bg,
+      fg: row.fg,
+      h: 28,
+      rx: 14,
+      fontSize: 10,
+      fixedW: 126,
+      cls: 'm',
+      weight: '800'
+    });
+    let px = 176;
+    const itemPills = row.items.map(item => {
+      const el = pillEl(px, ry, item, {
+        bg: c.surface,
+        stroke: c.border,
+        fg: c.ink,
+        h: 28,
+        rx: 14,
+        fontSize: 11.2,
+        padX: 12,
+        charW: 6.1,
+        cls: 's',
+        weight: '600'
+      });
+      px += el.w + 7;
+      return el.svg;
+    }).join('');
+    return `<g class="rise" style="animation-delay:${(0.06 + ri * 0.06).toFixed(2)}s">${catPill.svg}${itemPills}</g>`;
+  }).join('');
 
-  const body =
-    `    <circle cx="28" cy="38" r="4.5" fill="${ac.fg}"/>\n` +
-    `    <text x="44" y="34" fill="${c.ink}" class="s" font-size="14" font-weight="700">${esc(item.label)}</text>\n` +
-    `    <text x="44" y="52" fill="${c.muted}" class="m" font-size="11">${esc(item.subtitle)}</text>\n` +
-    `    <text x="276" y="42" text-anchor="end" fill="${c.subtle}" class="m" font-size="13">↗</text>`;
+  return cardFrame(900, 214, `Tech stack (${mode})`, c.card, c.border, 42, '', '', rowsSvg);
+}
 
-  return cardShell(W, H, `${item.label}: ${item.subtitle} (${mode})`, c, '', body, '', 14);
+function renderSocial(label, handle, iconPath, badgeBg, badgeInk, mode, strokeIcon = false) {
+  const c = surfaceTheme(mode);
+  const iconSvg = strokeIcon
+    ? `<path transform="translate(26 26) scale(0.833)" d="${iconPath}" fill="none" stroke="${badgeInk}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<path transform="translate(26 26) scale(0.833)" d="${iconPath}" fill="${badgeInk}"/>`;
+
+  const fg =
+    `<g class="pop" style="animation-delay:0.00s"><circle cx="36" cy="36" r="20" fill="${badgeBg}"/>${iconSvg}</g>` +
+    `<g class="rise" style="animation-delay:0.06s">` +
+    `<text x="68" y="33" fill="${c.ink}" class="s" font-size="15.5" font-weight="800" letter-spacing="-0.3">${esc(label)}</text>` +
+    `<text x="68" y="50" fill="${c.subtle}" class="m" font-size="10.5">${esc(handle)}</text></g>`;
+
+  return cardFrame(225, 88, `${label} (${handle})`, c.card, c.border, 36, '', '', fg);
 }
 
 function renderAllCards(data) {
-  const outputs = [];
+  const outputs = [
+    ['hero.svg', renderHero(data)],
+    ['stats.svg', renderStats(data)],
+    ['streak.svg', renderStreak(data)],
+    ['languages.svg', renderLanguages(data)],
+    ['footer.svg', renderFooter()],
+    ['cta-portfolio.svg', renderCta('Portfolio', ICONS.globe, MINT, CHARCOAL)],
+    ['cta-github.svg', renderCta('GitHub', ICONS.github, COBALT, CREAM)],
+    ['cta-instagram.svg', renderCta('Instagram', ICONS.instagram, CORAL, CREAM)]
+  ];
+
   for (const mode of ['dark', 'light']) {
-    outputs.push([`hero-${mode}.svg`, renderHero(data, mode)]);
-    outputs.push([`stats-${mode}.svg`, renderStats(data, mode)]);
-    outputs.push([`focus-${mode}.svg`, renderFocus(data, mode)]);
+    const c = surfaceTheme(mode);
     outputs.push([`activity-${mode}.svg`, renderActivity(data, mode)]);
+    outputs.push([`now-${mode}.svg`, renderNow(mode)]);
+    outputs.push([`h-projects-${mode}.svg`, renderHeader('Featured projects', '6 picks · click a card to open it', MINT, mode)]);
+    outputs.push([`h-stack-${mode}.svg`, renderHeader('Tech stack', 'languages · frameworks · craft', CORAL, mode)]);
+    outputs.push([`h-connect-${mode}.svg`, renderHeader('Connect', 'say hi · open for collabs', GOLD, mode)]);
+    for (const p of PROJECTS) {
+      outputs.push([`proj-${p.id}-${mode}.svg`, renderProject(p, mode)]);
+    }
     outputs.push([`stack-${mode}.svg`, renderStack(mode)]);
-    for (const proj of PROJECTS) {
-      outputs.push([`proj-${proj.id}-${mode}.svg`, renderProjectCard(proj, mode)]);
-    }
-    for (const item of CONNECTS) {
-      outputs.push([`connect-${item.id}-${mode}.svg`, renderConnectCard(item, mode)]);
-    }
+    outputs.push([`social-portfolio-${mode}.svg`, renderSocial('Website', 'adharafi.vercel', ICONS.globe, MINT, CHARCOAL, mode)]);
+    outputs.push([`social-github-${mode}.svg`, renderSocial('GitHub', '@AdhaRafi', ICONS.github, c.badgeDark, c.badgeInk, mode)]);
+    outputs.push([`social-instagram-${mode}.svg`, renderSocial('Instagram', '@rafiiwow_', ICONS.instagram, CORAL, CREAM, mode)]);
+    outputs.push([`social-repos-${mode}.svg`, renderSocial('All Repos', `${fmt(data.user.repositories)} public`, ICONS.layers, COBALT, CREAM, mode, true)]);
   }
   return outputs;
 }
 
 const EXPECTED_FILES = [
-  'hero', 'stats', 'focus', 'activity', 'stack',
-  ...PROJECTS.map(p => `proj-${p.id}`),
-  ...CONNECTS.map(i => `connect-${i.id}`)
-].flatMap(name => [`${name}-dark.svg`, `${name}-light.svg`]);
+  'hero.svg', 'stats.svg', 'streak.svg', 'languages.svg', 'footer.svg',
+  'cta-portfolio.svg', 'cta-github.svg', 'cta-instagram.svg',
+  ...['dark', 'light'].flatMap(mode => [
+    `activity-${mode}.svg`,
+    `now-${mode}.svg`,
+    `h-projects-${mode}.svg`,
+    `h-stack-${mode}.svg`,
+    `h-connect-${mode}.svg`,
+    ...PROJECTS.map(p => `proj-${p.id}-${mode}.svg`),
+    `stack-${mode}.svg`,
+    `social-portfolio-${mode}.svg`,
+    `social-github-${mode}.svg`,
+    `social-instagram-${mode}.svg`,
+    `social-repos-${mode}.svg`
+  ])
+];
 
 async function fetchGraphQLData() {
   const now = new Date();
@@ -994,4 +1066,15 @@ if (!fromCache) {
 const outputs = renderAllCards(data);
 await Promise.all(outputs.map(([file, svg]) => fs.writeFile(new URL(file, outDirUrl), svg, 'utf8')));
 
-console.log(`Generated ${outputs.length} Bento SVGs for ${login} (contributions=${data.totals.contributions ?? 'pending'}, langs=${data.languages.length})`);
+// Clean up any stale SVG files no longer referenced by this layout
+const keepSet = new Set(EXPECTED_FILES);
+const existing = await fs.readdir(outDirUrl);
+const removed = [];
+for (const file of existing) {
+  if (file.endsWith('.svg') && !keepSet.has(file)) {
+    await fs.unlink(new URL(file, outDirUrl));
+    removed.push(file);
+  }
+}
+
+console.log(`Generated ${outputs.length} Bento SVGs for ${login} (contributions=${data.totals.contributions ?? 'pending'}, langs=${data.languages.length}, removed=${removed.length})`);
