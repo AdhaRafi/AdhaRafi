@@ -1,30 +1,24 @@
 {
-  "generatedAt": "2026-12-24T13:58:48.757Z",
+  "generatedAt": "2026-12-25T06:09:36.182Z",
   "range": {
-    "from": "2025-12-24T13:58:48.000Z",
-    "to": "2026-12-24T13:58:48.757Z"
+    "from": "2025-12-25T06:09:36.000Z",
+    "to": "2026-12-25T06:09:36.182Z"
   },
   "user": {
     "login": "AdhaRafi",
     "name": "Adha Rafi N.",
     "url": "https://github.com/AdhaRafi",
-    "repositories": 33,
+    "repositories": 34,
     "followers": 8
   },
   "totals": {
-    "contributions": 560,
-    "commits": 518,
+    "contributions": 564,
+    "commits": 521,
     "pullRequests": 7,
     "issues": 0,
     "reviews": 0
   },
   "calendar": [
-    {
-      "date": "2025-12-24",
-      "contributionCount": 0,
-      "weekday": 3,
-      "weekIndex": 0
-    },
     {
       "date": "2025-12-25",
       "contributionCount": 0,
@@ -2214,33 +2208,39 @@
       "contributionCount": 1,
       "weekday": 4,
       "weekIndex": 52
+    },
+    {
+      "date": "2026-12-25",
+      "contributionCount": 4,
+      "weekday": 5,
+      "weekIndex": 52
     }
   ],
   "languages": [
     {
       "name": "JavaScript",
       "bytes": 3401221,
-      "percent": 29.080057728842018
+      "percent": 24.76288764123885
     },
     {
       "name": "TypeScript",
       "bytes": 3273484,
-      "percent": 27.987920718600968
+      "percent": 23.832887215324472
+    },
+    {
+      "name": "Rust",
+      "bytes": 2392640,
+      "percent": 17.419825258615575
     },
     {
       "name": "PHP",
       "bytes": 1668586,
-      "percent": 14.266222984492213
+      "percent": 12.148286641104523
     },
     {
       "name": "HTML",
       "bytes": 644979,
-      "percent": 5.514498044640674
-    },
-    {
-      "name": "Kotlin",
-      "bytes": 597497,
-      "percent": 5.108532274971229
+      "percent": 4.695826148303387
     }
   ]
 }
