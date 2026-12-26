@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T13:13:43.403Z",
+  "generatedAt": "2026-12-26T21:54:48.036Z",
   "range": {
-    "from": "2025-12-26T13:13:43.000Z",
-    "to": "2026-12-26T13:13:43.403Z"
+    "from": "2025-12-26T21:54:48.000Z",
+    "to": "2026-12-26T21:54:48.036Z"
   },
   "user": {
     "login": "AdhaRafi",
@@ -2218,29 +2218,29 @@
   ],
   "languages": [
     {
-      "name": "JavaScript",
-      "bytes": 3401221,
-      "percent": 24.56858071236742
+      "name": "TypeScript",
+      "bytes": 3411671,
+      "percent": 24.58364285025107
     },
     {
-      "name": "TypeScript",
-      "bytes": 3377645,
-      "percent": 24.39828044111931
+      "name": "JavaScript",
+      "bytes": 3401221,
+      "percent": 24.508342779469004
     },
     {
       "name": "Rust",
       "bytes": 2392640,
-      "percent": 17.283137130941736
+      "percent": 17.240761852249157
     },
     {
       "name": "PHP",
       "bytes": 1668586,
-      "percent": 12.05296269090609
+      "percent": 12.02341090009237
     },
     {
       "name": "HTML",
       "bytes": 646054,
-      "percent": 4.666744631868327
+      "percent": 4.65530257694136
     }
   ]
 }
