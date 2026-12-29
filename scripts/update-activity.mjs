@@ -323,7 +323,7 @@ function renderHero(data) {
     `<text x="46" y="236" fill="${MUTED_DARK}" class="s" font-size="14.5">Crafting web apps, lightweight desktop tools, Android UI &amp; MCP workflows.</text></g>` +
     `<g class="rise" style="animation-delay:0.34s">${p1.svg}${p2.svg}${p3.svg}</g>` +
     `<g class="fade" style="animation-delay:0.44s">` +
-    `<text x="46" y="362" fill="${MUTED_DARK}" class="m" font-size="12">@AdhaRafi · portofolio-adharafi.vercel.app ↗</text></g>`;
+    `<text x="46" y="362" fill="${MUTED_DARK}" class="m" font-size="12">@AdhaRafi · portofolio-adharafi-puce.vercel.app ↗</text></g>`;
 
   return cardFrame(900, 420, `${data.user.name} — Full-Stack, Rust, 3D Web & AI`, CHARCOAL, '', 44, '', bg, fg);
 }
