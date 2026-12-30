@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-29T20:00:33.120Z",
+  "generatedAt": "2026-12-30T06:36:59.290Z",
   "range": {
-    "from": "2025-12-29T20:00:33.000Z",
-    "to": "2026-12-29T20:00:33.120Z"
+    "from": "2025-12-30T06:36:59.000Z",
+    "to": "2026-12-30T06:36:59.290Z"
   },
   "user": {
     "login": "AdhaRafi",
@@ -19,12 +19,6 @@
     "reviews": 0
   },
   "calendar": [
-    {
-      "date": "2025-12-29",
-      "contributionCount": 0,
-      "weekday": 1,
-      "weekIndex": 0
-    },
     {
       "date": "2025-12-30",
       "contributionCount": 0,
@@ -2213,6 +2207,12 @@
       "date": "2026-12-29",
       "contributionCount": 7,
       "weekday": 2,
+      "weekIndex": 52
+    },
+    {
+      "date": "2026-12-30",
+      "contributionCount": 0,
+      "weekday": 3,
       "weekIndex": 52
     }
   ],
