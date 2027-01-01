@@ -314,13 +314,13 @@ function renderHero(data) {
   const fg =
     `<g class="fade" style="animation-delay:0.06s">` +
     `<circle cx="51" cy="62" r="4.5" fill="${MINT}"/>` +
-    `<text x="64" y="66" fill="${MINT}" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">ADHA RAFI N. · INDONESIA</text></g>` +
+    `<text x="64" y="66" fill="${MINT}" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">ADHA RAFI N. · INDONESIA · 2027</text></g>` +
     `<g class="rise" style="animation-delay:0.12s">` +
     `<text x="46" y="152" fill="${CREAM}" class="s" font-size="64" font-weight="900" letter-spacing="-2.4">Adha Rafi.</text></g>` +
     `<g class="rise" style="animation-delay:0.20s">` +
     `<text x="46" y="198" fill="${CREAM}" fill-opacity="0.92" class="s" font-size="23" font-weight="700" letter-spacing="-0.5">Full-Stack, Rust, 3D Web &amp; AI.</text></g>` +
     `<g class="rise" style="animation-delay:0.26s">` +
-    `<text x="46" y="236" fill="${MUTED_DARK}" class="s" font-size="14.5">Crafting web apps, lightweight desktop tools, Android UI &amp; MCP workflows.</text></g>` +
+    `<text x="46" y="236" fill="${MUTED_DARK}" class="s" font-size="14.5">Building full-stack apps, lightweight Rust tools, 3D Web &amp; AI workflows.</text></g>` +
     `<g class="rise" style="animation-delay:0.34s">${p1.svg}${p2.svg}${p3.svg}</g>` +
     `<g class="fade" style="animation-delay:0.44s">` +
     `<text x="46" y="362" fill="${MUTED_DARK}" class="m" font-size="12">@AdhaRafi · portofolio-adharafi-puce.vercel.app ↗</text></g>`;
@@ -634,9 +634,9 @@ function renderNow(mode) {
   const bg = `<g class="spin" style="animation-delay:0.25s">${rings}</g>`;
 
   const cols = [
-    ['SHIPPING', 'brave-rust v0.2.0', '~4.1 MB Rust + WebView2 browser', MINT],
-    ['AI WORKFLOWS', 'Antigravity MCP Pack', '39 MCP servers & Node CLI', COBALT],
-    ['EXPLORING', 'Systems & 3D Web', 'Laravel-Go · Three.js · Compose', CORAL]
+    ['SHIPPING', 'RustGlass', 'Liquid Glass Spotify client in Rust', MINT],
+    ['AI TOOLING', 'Antigravity MCP Pack', '100+ ★ · 39 MCP servers & CLI', COBALT],
+    ['BUILDING', 'Karasu Zero & 3D Web', "Pixel beat-'em-up · Next.js · Three.js", CORAL]
   ];
   const colsSvg = cols.map(([kicker, title, desc, dot], i) => {
     const x = 42 + i * 282;
@@ -652,7 +652,7 @@ function renderNow(mode) {
 
   const fg =
     `<g class="rise" style="animation-delay:0.00s">` +
-    `<text x="42" y="42" fill="${c.subtle}" class="m" font-size="11" font-weight="700" letter-spacing="1.2">NOW · WHAT I&apos;M WORKING ON</text></g>` +
+    `<text x="42" y="42" fill="${c.subtle}" class="m" font-size="11" font-weight="700" letter-spacing="1.2">NOW · JANUARY 2027</text></g>` +
     colsSvg;
 
   return cardFrame(900, 196, "Now: what I'm working on", c.card, c.border, 42, '', bg, fg);
@@ -675,20 +675,20 @@ const PROJECTS = [
     band: MINT,
     bandInk: CHARCOAL,
     title: 'Antigravity MCP Pack',
-    desc1: '39 MCP servers, 7 bundles & a',
+    desc1: '100+ ★ · 39 MCP servers & a',
     desc2: 'zero-dep Node.js CLI installer.',
     tags: ['Node.js', 'MCP', 'CLI']
   },
   {
-    id: 'brave',
+    id: 'rustglass',
     num: '02',
     cat: 'SYSTEMS',
     band: CORAL,
     bandInk: CREAM,
-    title: 'brave-rust v0.2.0',
-    desc1: '~4.1 MB bloat-free Windows',
-    desc2: 'browser with Shields & MV3.',
-    tags: ['Rust', 'WebView2', 'MV3']
+    title: 'RustGlass',
+    desc1: 'Ultra-lightweight Liquid Glass',
+    desc2: 'Spotify desktop client in Rust.',
+    tags: ['Rust', 'Desktop', 'Audio']
   },
   {
     id: 'portfolio',
